@@ -1,17 +1,15 @@
 // frontend/src/app/utils/api.ts
 // Secure API client using HTTP-only cookies for authentication
 
-// Interface para la estructura de una fuente
+// --- Interfaces ---
 export interface Source {
   title: string;
   pages: string;
   content?: string;
 }
 
-// Interface para la estructura simplificada de un resultado de fuente (mantenida por compatibilidad)
 export type ResultItem = [string, string, string, any];
 
-// Interface para la estructura de la respuesta de búsqueda
 export interface SearchResponse {
   answer: string;
   credits_remaining: number;
@@ -20,23 +18,29 @@ export interface SearchResponse {
   technical_data?: Record<string, any>;
 }
 
-// Interface para User data
 export interface User {
   username: string;
   email: string;
   credits_remaining: number;
 }
 
+// --- Configuración de URL ---
+// Centralizamos la URL para que todas las funciones apunten a Railway
+const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://nexus-core-production-8503.up.railway.app';
+
+// Configuración base para fetch con cookies (CORS)
+const fetchConfig: RequestInit = {
+  credentials: 'include', // CRÍTICO: Permite el envío de cookies entre Vercel y Railway
+};
+
 /**
  * Authentication API - Login
- * Uses HTTP-only cookies for secure token storage
  */
 export async function login(username: string, password: string): Promise<void> {
-  const response = await fetch('/api/auth/login', {
+  const response = await fetch(`${API_URL}/api/auth/login`, {
+    ...fetchConfig,
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password }),
   });
 
@@ -48,29 +52,32 @@ export async function login(username: string, password: string): Promise<void> {
 
 /**
  * Authentication API - Register
- * Automatically logs in after successful registration
  */
 export async function register(username: string, email: string, password: string): Promise<void> {
-  const response = await fetch('/api/auth/register', {
+  const response = await fetch(`${API_URL}/api/auth/register`, {
+    ...fetchConfig,
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ username, email, password }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ 
+      username, 
+      email, 
+      password, 
+      full_name: username // ✅ Soluciona error 422 del backend
+    }),
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ error: 'Registration failed' }));
-    throw new Error(errorData.error || 'Registration failed');
+    const errorData = await response.json();
+    throw new Error(errorData.message || 'Error al registrar usuario');
   }
 }
 
 /**
  * Authentication API - Logout
- * Clears the HTTP-only cookie
  */
 export async function logout(): Promise<void> {
-  const response = await fetch('/api/auth/logout', {
+  const response = await fetch(`${API_URL}/api/auth/logout`, {
+    ...fetchConfig,
     method: 'POST',
   });
 
@@ -81,165 +88,127 @@ export async function logout(): Promise<void> {
 }
 
 /**
- * Get current user profile with credits
- * IMPORTANT: This syncs with backend's credits_remaining field (Rule #2)
+ * Get current user profile
  */
 export async function getCurrentUser(): Promise<User> {
-  const response = await fetch('/api/auth/me', {
+  const response = await fetch(`${API_URL}/api/auth/me`, {
+    ...fetchConfig,
     method: 'GET',
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ error: 'Failed to fetch user' }));
-    throw new Error(errorData.error || 'Failed to fetch user');
+    throw new Error('Failed to fetch user');
   }
 
   return response.json();
 }
 
-// Helper function to handle error responses
+// --- Helper Functions para Errores ---
+
 async function handleErrorResponse(response: Response): Promise<void> {
   const errorBody = await response.json().catch(() => null);
 
   if (response.status === 401) {
     throw new Error("Unauthorized: Token inválido o expirado.");
   } else if (response.status === 402) {
-    if (errorBody?.error?.includes("créditos") || errorBody?.error?.includes("credits")) {
-      throw new Error("INSUFFICIENT_CREDITS");
-    }
-    throw new Error(errorBody?.error || `Error 402: ${response.statusText}`);
-  } else if (errorBody?.error) {
-    throw new Error(errorBody.error);
+    const isCreditsError = errorBody?.error?.toLowerCase().includes("credits") || errorBody?.error?.includes("créditos");
+    throw new Error(isCreditsError ? "INSUFFICIENT_CREDITS" : (errorBody?.error || "Payment Required"));
   } else {
-    throw new Error(`Error en el backend: ${response.statusText} (${response.status})`);
+    throw new Error(errorBody?.error || `Error en el backend: ${response.statusText}`);
   }
 }
 
-// Helper function to handle fetch errors
 function handleFetchError(error: unknown): never {
-  if (error instanceof Error && error.message === "INSUFFICIENT_CREDITS") {
-    throw error;
-  }
-
-  console.error("Fallo en la operación de búsqueda:", error);
-  if (error instanceof Error) {
-    throw error;
-  }
-
-  throw new Error(`Fallo de red o conexión: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+  if (error instanceof Error && error.message === "INSUFFICIENT_CREDITS") throw error;
+  console.error("Fallo en la operación:", error);
+  throw new Error(error instanceof Error ? error.message : 'Error desconocido');
 }
 
 /**
  * Non-streaming search
- * Authentication is handled via HTTP-only cookies
  */
 export async function search(query: string): Promise<SearchResponse> {
   try {
-    const response = await fetch('/api/search', {
+    const response = await fetch(`${API_URL}/api/search`, {
+      ...fetchConfig,
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
     });
 
-    if (!response.ok) {
-      await handleErrorResponse(response);
-    }
-
+    if (!response.ok) await handleErrorResponse(response);
     return response.json();
   } catch (error) {
     handleFetchError(error);
   }
 }
 
+// --- Refactorización para reducir Complejidad Cognitiva (SonarLint) ---
+
 /**
- * Streaming search with Server-Sent Events
- * CRITICAL: Maintains word-by-word streaming (Rule #3)
- * Authentication is handled via HTTP-only cookies
- *
- * @param query The search query
- * @param onTextChunk Callback for each text chunk (word-by-word)
- * @param onMetadata Callback for metadata (results, credits_remaining, sources, technical_data)
- * @param onError Callback for errors
+ * Procesa una línea individual de SSE (Server-Sent Events)
+ */
+function handleSSEData(
+  line: string, 
+  onText: (c: string) => void, 
+  onMeta: (m: any) => void, 
+  onErr: (e: string) => void
+): boolean {
+  if (!line.startsWith('data: ')) return false;
+  
+  try {
+    const data = JSON.parse(line.slice(6));
+    if (data.type === 'text') onText(data.content);
+    else if (data.type === 'metadata') onMeta(data);
+    else if (data.type === 'error') { onErr(data.content); return true; }
+    else if (data.type === 'done') return true;
+  } catch (e) {
+    console.error('Error parsing SSE:', e);
+  }
+  return false;
+}
+
+/**
+ * Streaming search con SSE refactorizado
  */
 export async function searchStream(
   query: string,
   onTextChunk: (chunk: string) => void,
-  onMetadata: (metadata: { results: ResultItem[], credits_remaining: number, sources?: Source[], technical_data?: Record<string, any> }) => void,
+  onMetadata: (metadata: any) => void,
   onError: (error: string) => void
 ): Promise<void> {
   try {
-    const response = await fetch('/api/search-stream', {
+    const response = await fetch(`${API_URL}/api/search-stream`, {
+      ...fetchConfig,
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
     });
 
-    if (!response.ok) {
-      const errorData = await response.text();
-      onError(`Error: ${response.status} - ${errorData}`);
+    if (!response.ok || !response.body) {
+      onError(`Error: ${response.status} - No se pudo conectar con el servidor`);
       return;
     }
 
-    if (!response.body) {
-      onError('No response body');
-      return;
-    }
-
-    // Stream reader - maintains word-by-word streaming
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '';
 
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
 
-        buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
 
-        // Process complete lines (SSE format)
-        const lines = buffer.split('\n');
-        buffer = lines.pop() || ''; // Keep incomplete line in buffer
-
-        for (const line of lines) {
-          if (line.startsWith('data: ')) {
-            try {
-              const dataStr = line.slice(6); // Remove 'data: ' prefix
-              const data = JSON.parse(dataStr);
-
-              switch (data.type) {
-                case 'text':
-                  onTextChunk(data.content);
-                  break;
-                case 'metadata':
-                  onMetadata({
-                    results: data.results,
-                    credits_remaining: data.credits_remaining,
-                    sources: data.sources,
-                    technical_data: data.technical_data
-                  });
-                  break;
-                case 'error':
-                  onError(data.content);
-                  return;
-                case 'done':
-                  return; // Stream completed successfully
-              }
-            } catch (e) {
-              console.error('Error parsing SSE data:', e);
-            }
-          }
-        }
+      for (const line of lines) {
+        const shouldStop = handleSSEData(line, onTextChunk, onMetadata, onError);
+        if (shouldStop) { reader.releaseLock(); return; }
       }
-    } finally {
-      reader.releaseLock();
     }
+    reader.releaseLock();
   } catch (error) {
-    console.error('Streaming search error:', error);
-    onError(error instanceof Error ? error.message : 'Unknown error occurred');
+    onError(error instanceof Error ? error.message : 'Streaming error');
   }
 }
