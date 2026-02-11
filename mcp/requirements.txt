@@ -1,9 +1,18 @@
+# Servidor y variables
 fastapi
 uvicorn
 python-dotenv
+
+# IA y conteo de palabras (lo que faltaba)
 anthropic
+tiktoken
+httpx
+
+# Búsqueda y base de datos
 brave-search
 psycopg2-binary
+
+# Seguridad y Autenticación
 passlib[bcrypt]
 python-jose[cryptography]
 python-multipart
