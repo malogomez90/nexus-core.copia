@@ -18,22 +18,20 @@ from expert_query import generate_answer, generate_answer_stream, AnthropicAPIEr
 
 # El DB_CONFIG y get_db_conn han sido movidos a mcp/db.py
 
-app = FastAPI(title="Culturismo Coach API", version="1.0.3 Stable")
+from fastapi.middleware.cors import CORSMiddleware
 
-# ==========================================
-# 🛑 ZONA CORS (CONEXIÓN CON FRONTEND)
-# ==========================================
-# Configuración profesional de CORS. 
-# En producción, solo se permite el origen del frontend (FRONTEND_URLS).
-FRONTEND_URLS = os.getenv("FRONTEND_URLS", "http://localhost:3000,http://127.0.0.1:3000").split(',')
-origins = [url.strip() for url in FRONTEND_URLS]
+# ... (donde tengas app = FastAPI) ...
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=[
+        "http://localhost:3000",                    # Para cuando pruebas en tu PC
+        "https://nexus-core-kappa.vercel.app",      # 👈 TU WEB EN VERCEL
+        "https://nexus-projects-7161aa41.vercel.app" # Tu otra URL de Vercel (por si acaso)
+    ],
     allow_credentials=True,
-    allow_methods=["*"],      # Permitir todos los métodos (POST, GET, etc.)
-    allow_headers=["*"],      # Permitir todas las cabeceras
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 # ==========================================
 
