@@ -113,7 +113,7 @@ export default function Home() {
     setError('');
 
     try {
-      await login(username, password);
+      await login(email, password);
       // Load user data after successful login
       const user = await getCurrentUser();
       setUserData(user);
@@ -428,28 +428,28 @@ export default function Home() {
         {error && <div className="bg-red-900/50 border border-red-500 text-red-200 p-3 rounded mb-4 text-sm text-center">{error}</div>}
 
         <form onSubmit={isLogin ? handleLogin : handleRegister} className="space-y-4">
-          <div>
-            <input
-              type="text"
-              placeholder="Nombre de usuario"
-              className="w-full p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-            />
-          </div>
           {!isLogin && (
             <div>
               <input
-                type="email"
-                placeholder="Correo electrónico"
+                type="text"
+                placeholder="Nombre de usuario"
                 className="w-full p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 required
               />
             </div>
           )}
+          <div>
+            <input
+              type="email"
+              placeholder="Correo electrónico"
+              className="w-full p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
           <div>
             <input
               type="password"
