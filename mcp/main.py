@@ -4,7 +4,7 @@ import traceback # Added for emergency log
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.responses import StreamingResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from fastapi.middleware.cors import CORSMiddleware # ✅ Importante para la Web
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from psycopg2.extras import RealDictCursor
 
@@ -18,9 +18,7 @@ from expert_query import generate_answer, generate_answer_stream, AnthropicAPIEr
 
 # El DB_CONFIG y get_db_conn han sido movidos a mcp/db.py
 
-from fastapi.middleware.cors import CORSMiddleware
-
-# ... (donde tengas app = FastAPI) ...
+app = FastAPI(title="Culturismo Coach API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
