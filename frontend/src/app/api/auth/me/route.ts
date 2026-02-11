@@ -42,8 +42,13 @@ export async function GET(request: NextRequest) {
 
     const userData = await response.json();
 
-    // Return user data including credits_remaining
-    return NextResponse.json(userData, { status: 200 });
+    // Map backend fields to frontend interface (full_name -> username)
+    return NextResponse.json({
+      username: userData.full_name,
+      email: userData.email,
+      credits_remaining: userData.credits_remaining,
+      subscription_tier: userData.subscription_tier,
+    }, { status: 200 });
   } catch (error) {
     console.error('Get user error:', error);
     return NextResponse.json(

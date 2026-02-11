@@ -20,7 +20,6 @@ export async function POST(request: NextRequest) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        username,
         email,
         password,
         full_name: full_name || username,

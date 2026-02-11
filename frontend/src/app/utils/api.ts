@@ -1,5 +1,5 @@
 // frontend/src/app/utils/api.ts
-// Secure API client using HTTP-only cookies for authentication
+// API client using Next.js Route Handlers as proxy (same-domain, cookie-based auth)
 
 // --- Interfaces ---
 export interface Source {
@@ -24,21 +24,11 @@ export interface User {
   credits_remaining: number;
 }
 
-// --- Configuración de URL ---
-// Centralizamos la URL para que todas las funciones apunten a Railway
-const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://nexus-core-production-8503.up.railway.app';
-
-// Configuración base para fetch con cookies (CORS)
-const fetchConfig: RequestInit = {
-  credentials: 'include', // CRÍTICO: Permite el envío de cookies entre Vercel y Railway
-};
-
 /**
  * Authentication API - Login
  */
 export async function login(email: string, password: string): Promise<void> {
-  const response = await fetch(`${API_URL}/api/auth/login`, {
-    ...fetchConfig,
+  const response = await fetch('/api/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
@@ -54,21 +44,15 @@ export async function login(email: string, password: string): Promise<void> {
  * Authentication API - Register
  */
 export async function register(username: string, email: string, password: string): Promise<void> {
-  const response = await fetch(`${API_URL}/api/auth/register`, {
-    ...fetchConfig,
+  const response = await fetch('/api/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ 
-      username, 
-      email, 
-      password, 
-      full_name: username // ✅ Soluciona error 422 del backend
-    }),
+    body: JSON.stringify({ username, email, password }),
   });
 
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || 'Error al registrar usuario');
+    const errorData = await response.json().catch(() => ({ error: 'Error al registrar usuario' }));
+    throw new Error(errorData.error || 'Error al registrar usuario');
   }
 }
 
@@ -76,8 +60,7 @@ export async function register(username: string, email: string, password: string
  * Authentication API - Logout
  */
 export async function logout(): Promise<void> {
-  const response = await fetch(`${API_URL}/api/auth/logout`, {
-    ...fetchConfig,
+  const response = await fetch('/api/auth/logout', {
     method: 'POST',
   });
 
@@ -91,10 +74,7 @@ export async function logout(): Promise<void> {
  * Get current user profile
  */
 export async function getCurrentUser(): Promise<User> {
-  const response = await fetch(`${API_URL}/api/auth/me`, {
-    ...fetchConfig,
-    method: 'GET',
-  });
+  const response = await fetch('/api/auth/me');
 
   if (!response.ok) {
     throw new Error('Failed to fetch user');
@@ -129,8 +109,7 @@ function handleFetchError(error: unknown): never {
  */
 export async function search(query: string): Promise<SearchResponse> {
   try {
-    const response = await fetch(`${API_URL}/api/search`, {
-      ...fetchConfig,
+    const response = await fetch('/api/search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
@@ -149,13 +128,13 @@ export async function search(query: string): Promise<SearchResponse> {
  * Procesa una línea individual de SSE (Server-Sent Events)
  */
 function handleSSEData(
-  line: string, 
-  onText: (c: string) => void, 
-  onMeta: (m: any) => void, 
+  line: string,
+  onText: (c: string) => void,
+  onMeta: (m: any) => void,
   onErr: (e: string) => void
 ): boolean {
   if (!line.startsWith('data: ')) return false;
-  
+
   try {
     const data = JSON.parse(line.slice(6));
     if (data.type === 'text') onText(data.content);
@@ -178,8 +157,7 @@ export async function searchStream(
   onError: (error: string) => void
 ): Promise<void> {
   try {
-    const response = await fetch(`${API_URL}/api/search-stream`, {
-      ...fetchConfig,
+    const response = await fetch('/api/search-stream', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
