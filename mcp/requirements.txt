@@ -14,5 +14,6 @@ psycopg2-binary
 
 # Seguridad y Autenticación
 passlib[bcrypt]
+bcrypt==4.0.1
 python-jose[cryptography]
 python-multipart
