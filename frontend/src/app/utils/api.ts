@@ -36,12 +36,12 @@ const fetchConfig: RequestInit = {
 /**
  * Authentication API - Login
  */
-export async function login(username: string, password: string): Promise<void> {
+export async function login(email: string, password: string): Promise<void> {
   const response = await fetch(`${API_URL}/api/auth/login`, {
     ...fetchConfig,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password }),
+    body: JSON.stringify({ email, password }),
   });
 
   if (!response.ok) {

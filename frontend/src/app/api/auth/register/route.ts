@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
 
     // After successful registration, log the user in automatically
     const formData = new URLSearchParams();
-    formData.append('username', username);
+    formData.append('username', email);
     formData.append('password', password);
 
     const loginResponse = await fetch(`${config.backendUrl}/token`, {

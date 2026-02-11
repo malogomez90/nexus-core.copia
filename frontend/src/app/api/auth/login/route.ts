@@ -4,18 +4,18 @@ import { config } from '@/config/env';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { username, password } = body;
+    const { email, password } = body;
 
-    if (!username || !password) {
+    if (!email || !password) {
       return NextResponse.json(
-        { error: 'Username and password are required' },
+        { error: 'Email and password are required' },
         { status: 400 }
       );
     }
 
     // Call backend login endpoint
     const formData = new URLSearchParams();
-    formData.append('username', username);
+    formData.append('username', email);
     formData.append('password', password);
 
     const response = await fetch(`${config.backendUrl}/token`, {
