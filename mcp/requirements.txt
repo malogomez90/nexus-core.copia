@@ -4,3 +4,5 @@ python-dotenv
 anthropic
 brave-search
 psycopg2-binary
+passlib[bcrypt]
+python-multipart
