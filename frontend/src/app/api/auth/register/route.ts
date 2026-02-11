@@ -4,7 +4,7 @@ import { config } from '@/config/env';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { username, password, email } = body;
+    const { username, password, email, full_name } = body;
 
     if (!username || !password || !email) {
       return NextResponse.json(
@@ -19,13 +19,33 @@ export async function POST(request: NextRequest) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ username, email, password }),
+      body: JSON.stringify({
+        username,
+        email,
+        password,
+        full_name: full_name || username,
+      }),
     });
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({ detail: 'Registration failed' }));
+      const detail = errorData?.detail;
+      const backendError = Array.isArray(detail)
+        ? detail
+            .map((item) => (typeof item === 'string' ? item : item?.msg || item?.message))
+            .filter(Boolean)
+            .join(', ')
+        : typeof detail === 'string'
+          ? detail
+          : detail?.message;
+
       return NextResponse.json(
-        { error: errorData.detail || 'Registration failed' },
+        {
+          error:
+            response.status === 422
+              ? backendError || 'Validation error'
+              : backendError || 'Registration failed',
+        },
         { status: response.status }
       );
     }
