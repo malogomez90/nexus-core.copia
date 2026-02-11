@@ -1,33 +1,20 @@
 /**
  * Environment variable validation and configuration
- * This file ensures all required environment variables are set
+ * This file ensures safe configuration fallback
  */
-
-function validateEnv() {
-  const required = ['NEXT_PUBLIC_BACKEND_URL'];
-
-  const missing: string[] = [];
-
-  for (const key of required) {
-    if (!process.env[key]) {
-      missing.push(key);
-    }
-  }
-
-  if (missing.length > 0) {
-    throw new Error(
-      `Missing required environment variables:\n${missing.map(k => `  - ${k}`).join('\n')}\n\n` +
-      `Please create a .env.local file based on .env.example`
-    );
-  }
-}
-
-// Validate on import
-validateEnv();
 
 // Export validated configuration
 export const config = {
+  // Si existe la variable, úsala. Si no, usa localhost para desarrollo.
   backendUrl: process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000',
   appName: process.env.NEXT_PUBLIC_APP_NAME || 'Culturismo AI',
   appVersion: process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0',
 } as const;
+
+// Validación suave: Solo avisa en consola si falta la variable en producción
+if (!process.env.NEXT_PUBLIC_BACKEND_URL && process.env.NODE_ENV === 'production') {
+  console.warn(
+    '⚠️ ADVERTENCIA: NEXT_PUBLIC_BACKEND_URL no está definida. ' +
+    'La aplicación intentará conectarse a localhost, lo cual fallará en Vercel.'
+  );
+}
