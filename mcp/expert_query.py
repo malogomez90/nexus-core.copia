@@ -69,6 +69,33 @@ class ChatMemoryManager:
         self.messages = []
 
 
+def _build_context(results: List[Dict[str, Any]]) -> str:
+    """Construye el contexto formateado a partir de los resultados de búsqueda."""
+    return "\n\n".join([
+        f"--- FUENTE: {b.get('source')} ({b.get('section')}) ---\n{b.get('content')}\nDatos JSON: {b.get('json_data')}"
+        for b in results
+    ])
+
+
+def _prepare_messages(recent_messages: List[Dict[str, str]], default_system: str):
+    """Separa el system prompt de los mensajes de usuario/assistant."""
+    messages_to_send = []
+    system_msg = default_system
+    for msg in recent_messages:
+        if msg["role"] == "system":
+            system_msg = msg["content"]
+        else:
+            messages_to_send.append(msg)
+    return system_msg, messages_to_send
+
+
+def _count_history_tokens(chat_history: Optional[List[Dict[str, str]]]) -> int:
+    """Cuenta tokens del historial de chat."""
+    if not chat_history:
+        return 0
+    return sum(count_tokens(msg["content"]) for msg in chat_history)
+
+
 def generate_answer_stream(
     user_query: str,
     results: List[Dict[str, Any]],
@@ -78,25 +105,18 @@ def generate_answer_stream(
     Agente de Exposición (Síncrono): Sintetiza la respuesta de la IA en streaming
     basada en los resultados del buscador híbrido.
     """
-    # Initialize chat memory manager with sliding window
     memory_manager = ChatMemoryManager(max_messages=10)
 
-    # Add previous chat history if provided (within sliding window)
     if chat_history:
         for msg in chat_history:
             memory_manager.add_message(msg["role"], msg["content"])
 
-    # 1. Construir el contexto a partir de los resultados (results: [title, section, content, json_data])
-    formatted_context = "\n\n".join([
-        f"--- FUENTE: {b.get('source')} ({b.get('section')}) ---\n{b.get('content')}\nDatos JSON: {b.get('json_data')}"
-        for b in results
-    ])
+    formatted_context = _build_context(results)
 
     if not formatted_context.strip():
         yield "Lo siento, no he encontrado información relevante en la base de datos para responder a tu pregunta."
         return
 
-    # 2. Prompts de Claude
     system_prompt = """Eres el motor de exposición de HackeAI.
     Tu objetivo es responder de forma TÉCNICA, EXTENSA y NATURAL.
     Usa exclusivamente la información de los bloques proporcionados.
@@ -112,41 +132,19 @@ def generate_answer_stream(
     INSTRUCCIÓN: Genera una exposición detallada integrando los protocolos.
     IMPORTANTE: La respuesta debe ser SOLO texto generado por la IA, sin añadir links de forma artificial, ya que el frontend mostrará las fuentes automáticamente."""
 
-    print("HackeAI pensando (Analizando fuentes cruzadas)...") # Emoji removed for Windows compatibility
+    print("HackeAI pensando (Analizando fuentes cruzadas)...")
 
-    # Calculate token usage
-    input_tokens = count_tokens(system_prompt) + count_tokens(prompt)
-
-    # Add token count for chat history if present
-    if chat_history:
-        for msg in chat_history:
-            input_tokens += count_tokens(msg["content"])
-
-    # Add the current user query to memory
+    input_tokens = count_tokens(system_prompt) + count_tokens(prompt) + _count_history_tokens(chat_history)
     memory_manager.add_message("user", prompt)
 
-    # 3. Llamada a la API con streaming
     try:
-        # Create a streaming message request with sliding window context
-        recent_messages = memory_manager.get_recent_messages()
-
-        # If we don't have a system message in recent messages, add it separately
-        messages_to_send = []
-        system_msg = None
-
-        for msg in recent_messages:
-            if msg["role"] == "system":
-                system_msg = msg["content"]
-            else:
-                messages_to_send.append(msg)
-
-        # If no system message in recent messages, use the default one
-        if system_msg is None:
-            system_msg = system_prompt
+        system_msg, messages_to_send = _prepare_messages(
+            memory_manager.get_recent_messages(), system_prompt
+        )
 
         with client.messages.stream(
             model=MODELO,
-            max_tokens=4000,  # Set to 4000 as requested
+            max_tokens=4000,
             temperature=0,
             system=system_msg,
             messages=messages_to_send
@@ -157,20 +155,14 @@ def generate_answer_stream(
                     full_response += text
                     yield text
 
-            # Count output tokens after receiving the full response
             output_tokens = count_tokens(full_response)
-            total_tokens = input_tokens + output_tokens
-
-            print(f"Gasto estimado: {total_tokens} tokens (Input: {input_tokens}, Output: {output_tokens})")
+            print(f"Gasto estimado: {input_tokens + output_tokens} tokens (Input: {input_tokens}, Output: {output_tokens})")
 
     except APIError as e:
-        error_message = f"ERROR Anthropic API (Status: {e.status_code}): Fallo en la clave o saldo. {e}"
-        print(error_message)
-        # Raise a specific exception to be caught in mcp/main.py for proper status code handling
+        print(f"ERROR Anthropic API (Status: {e.status_code}): {e}")
         raise AnthropicAPIError(status_code=e.status_code, detail=f"Error en la conexión con la IA: {e.status_code}. Es posible que la clave o el saldo sean insuficientes.")
     except Exception as e:
-        error_message = f"ERROR Desconocido en Anthropic Call: {e}"
-        print(error_message)
+        print(f"ERROR Desconocido en Anthropic Call: {e}")
         raise UnknownAnthropicCallError(detail="Error inesperado al generar la respuesta.")
 
 def generate_answer(user_query: str, results: List[Dict[str, Any]]) -> str:
