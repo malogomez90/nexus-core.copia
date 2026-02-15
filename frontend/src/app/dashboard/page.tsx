@@ -163,7 +163,7 @@ const DashboardPage: React.FC = () => {
           {/* Respuesta principal de la IA */}
           {(aiResponse || loading) && (
             <div className="p-6 mb-6 text-white bg-gray-800 border-l-4 border-blue-500 rounded-lg shadow-md">
-              <h2 className="text-xl font-bold text-blue-300 mb-2">Respuesta del Coach AI:</h2>
+              <h2 className="text-xl font-bold text-blue-300 mb-2">Respuesta de DarkLabs AI:</h2>
               <div className="text-gray-100 prose prose-invert max-w-none">
                 <ReactMarkdown
                   components={{

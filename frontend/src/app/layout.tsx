@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -13,9 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Culturismo AI - Tu Asistente de Fitness Inteligente",
-  description: "Asistente inteligente con IA para entrenamiento, nutrición y suplementación deportiva. Obtén respuestas personalizadas basadas en investigación científica.",
+  title: "DarkLabs.ai — Farmacología Deportiva sin Censura",
+  description: "La base de datos farmacológica que los sistemas censuran. Compuestos, protocolos, interacciones y analíticas deportivas con IA.",
 };
 
 export default function RootLayout({
@@ -26,7 +33,8 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
+        style={{ fontFamily: 'var(--font-inter)' }}
       >
         <ErrorBoundary>
           {children}
