@@ -183,6 +183,7 @@ class SearchService:
                 'source': res['title'],
                 'section': res['section_header'],
                 'content': res['content_text'],
+                'json_data': res.get('properties', {}),
                 'type': 'internal_knowledge',
                 'score': float(res['rank_score']) if res['rank_score'] else 0.0
             } for res in results]
