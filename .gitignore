@@ -1,6 +1,39 @@
+# --- Dependencias y Entornos ---
+node_modules/
 **/node_modules/
-**/venv/
-**/.venv/
-**/.next/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# --- Next.js & Build ---
+.next/
+out/
+build/
+dist/
+.vercel/
+
+# --- Variables de Entorno (SECRETO) ---
 .env
-data/
+.env.local
+.env.*.local
+
+# --- Datos y Archivos Pesados ---
+# Ignorar todo el contenido de data
+data/*
+# ¡Excepción! Mantener el archivo .gitkeep para que la carpeta exista en el repo
+!data/.gitkeep
+
+# Archivos específicos que nunca deben subir
+*.pdf
+*.docx
+*.log
+*.sqlite3
+*.db
+
+# --- Sistema e IDEs ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
