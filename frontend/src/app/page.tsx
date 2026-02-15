@@ -244,17 +244,17 @@ export default function Home() {
   // ================= VISTA: PANEL DE USUARIO =================
   if (userData) {
     return (
-      <div className="h-screen bg-slate-950 text-white flex overflow-hidden">
+      <div className="h-screen bg-white text-[#0a0a0a] flex overflow-hidden">
         {/* Sidebar */}
-        <div className={`bg-slate-900 border-r border-slate-800 transition-all duration-300 ${sidebarOpen ? 'w-64' : 'w-16'}`}>
-          <div className="p-4 border-b border-slate-800">
+        <div className={`bg-[#f8f9fa] border-r border-[#e5e5e5] transition-all duration-300 ${sidebarOpen ? 'w-64' : 'w-16'}`}>
+          <div className="p-4 border-b border-[#e5e5e5]">
             <div className="flex items-center justify-between">
               {sidebarOpen && (
-                <h1 className="text-lg font-bold text-emerald-400 truncate">CULTURISMO COACH AI</h1>
+                <h1 className="text-lg font-bold text-[#00d4aa] truncate">CULTURISMO COACH AI</h1>
               )}
               <button
                 onClick={toggleSidebar}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white"
+                className="p-1 rounded hover:bg-[#f5f5f5] text-[#6b6b6b] hover:text-[#0a0a0a]"
               >
                 {sidebarOpen ? '«' : '»'}
               </button>
@@ -264,34 +264,34 @@ export default function Home() {
           {sidebarOpen && (
             <div className="p-4">
               <div className="mb-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wider">Tu Perfil</h2>
-                <div className="bg-slate-800/50 backdrop-blur-sm rounded-lg p-3 border border-slate-700/50">
+                <h2 className="text-sm font-semibold text-[#6b6b6b] mb-2 uppercase tracking-wider">Tu Perfil</h2>
+                <div className="bg-white backdrop-blur-sm rounded-lg p-3 border border-[#e5e5e5]">
                   <p className="text-sm font-medium">{userData.username}</p>
-                  <p className="text-xs text-slate-400 mt-1">{userData.email}</p>
+                  <p className="text-xs text-[#6b6b6b] mt-1">{userData.email}</p>
                   <div className="flex items-center mt-2">
-                    <span className="text-xs text-slate-400 mr-2">Créditos:</span>
+                    <span className="text-xs text-[#6b6b6b] mr-2">Créditos:</span>
                     <span className={`text-sm font-bold ${
                       userData.credits_remaining > 10 
-                        ? 'text-emerald-400' 
+                        ? 'text-[#00d4aa]' 
                         : userData.credits_remaining > 0 
-                          ? 'text-orange-400 animate-pulse' 
+                          ? 'text-orange-500 animate-pulse' 
                           : 'text-red-500'
                     }`}>
                       {userData.credits_remaining}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 mt-1">Claude 4.5 Sonnet</div>
+                  <div className="text-xs text-[#6b6b6b] mt-1">Claude 4.5 Sonnet</div>
                   {userData.credits_remaining <= 10 && userData.credits_remaining > 0 && (
-                    <p className="text-xs text-orange-400 mt-1">Créditos bajos, recarga pronto</p>
+                    <p className="text-xs text-orange-500 mt-1">Créditos bajos, recarga pronto</p>
                   )}
                 </div>
               </div>
 
               <div className="mb-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wider">Historial</h2>
+                <h2 className="text-sm font-semibold text-[#6b6b6b] mb-2 uppercase tracking-wider">Historial</h2>
                 <div className="space-y-1">
                   <button
-                    className="w-full text-left p-2 rounded hover:bg-slate-800/50 text-sm truncate"
+                    className="w-full text-left p-2 rounded hover:bg-[#f5f5f5] text-sm truncate"
                     onClick={handleNewChat}
                   >
                     Nuevo Chat
@@ -299,10 +299,10 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="mt-auto pt-4 border-t border-slate-800">
+              <div className="mt-auto pt-4 border-t border-[#e5e5e5]">
                 <button
                   onClick={handleLogout}
-                  className="w-full text-left p-2 rounded hover:bg-slate-800/50 text-sm text-red-400"
+                  className="w-full text-left p-2 rounded hover:bg-[#f5f5f5] text-sm text-red-500"
                 >
                   Cerrar Sesión
                 </button>
@@ -314,20 +314,20 @@ export default function Home() {
         {/* Main Chat Area */}
         <div className="flex-1 flex flex-col">
           {/* Chat Header */}
-          <div className="border-b border-slate-800 p-4 flex items-center">
+          <div className="border-b border-[#e5e5e5] p-4 flex items-center">
             <h2 className="text-lg font-semibold">Coach AI</h2>
             <div className="ml-auto flex items-center">
               <div className="text-right">
                 <span className={`text-sm block ${
                   userData.credits_remaining > 10 
-                    ? 'text-emerald-400' 
+                    ? 'text-[#00d4aa]' 
                     : userData.credits_remaining > 0 
-                      ? 'text-orange-400 animate-pulse' 
+                      ? 'text-orange-500 animate-pulse' 
                       : 'text-red-500'
                 }`}>
                   Créditos: {userData.credits_remaining}
                 </span>
-                <span className="text-xs text-slate-400">Claude 4.5 Sonnet</span>
+                <span className="text-xs text-[#6b6b6b]">Claude 4.5 Sonnet</span>
               </div>
             </div>
           </div>
@@ -350,8 +350,8 @@ export default function Home() {
                   <div
                     className={`max-w-[85%] px-4 py-3 ${
                       message.role === 'user'
-                        ? 'bg-slate-800 text-white rounded-2xl'
-                        : 'bg-transparent text-slate-100 border-l-4 border-cyan-500 pl-4'
+                        ? 'bg-[#f8f9fa] text-[#0a0a0a] rounded-2xl'
+                        : 'bg-transparent text-[#0a0a0a] border-l-4 border-[#00d4aa] pl-4'
                     }`}
                   >
                     {message.role === 'assistant' ? (
@@ -369,11 +369,11 @@ export default function Home() {
 
               {loading && (
                 <div className="mb-6 flex justify-start transition-all duration-300">
-                  <div className="bg-transparent text-slate-100 border-l-4 border-cyan-500 pl-4 max-w-[85%]">
+                  <div className="bg-transparent text-[#0a0a0a] border-l-4 border-[#00d4aa] pl-4 max-w-[85%]">
                     <div className="flex space-x-2">
-                      <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
-                      <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                      <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                      <div className="w-2 h-2 bg-[#d4d4d4] rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-[#d4d4d4] rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                      <div className="w-2 h-2 bg-[#d4d4d4] rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
                     </div>
                   </div>
                 </div>
@@ -390,13 +390,13 @@ export default function Home() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Escribe tu pregunta sobre culturismo, nutrición o entrenamiento..."
-                  className="w-full p-4 pr-12 rounded-full bg-slate-900 border border-slate-700 text-white focus:ring-2 focus:ring-cyan-500 focus:outline-none shadow-lg"
+                  className="w-full p-4 pr-12 rounded-full bg-white border border-[#d4d4d4] text-[#0a0a0a] focus:ring-2 focus:ring-[#00d4aa] focus:outline-none shadow-lg"
                   disabled={loading || userData.credits_remaining <= 0}
                 />
                 <button
                   type="submit"
                   disabled={loading || !input.trim() || userData.credits_remaining <= 0}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 text-slate-300 hover:text-cyan-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 text-[#6b6b6b] hover:text-[#00d4aa] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
                     <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
@@ -415,14 +415,14 @@ export default function Home() {
 
   // ================= VISTA: LOGIN / REGISTRO =================
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 shadow-2xl">
+    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#171717]/90 backdrop-blur-sm border border-[#2c2c2c] rounded-2xl p-8 shadow-2xl">
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 bg-gradient-to-r from-emerald-500 to-cyan-600 rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto w-16 h-16 bg-[#00d4aa] rounded-full flex items-center justify-center mb-4">
             <span className="text-2xl font-bold text-white">C</span>
           </div>
           <h1 className="text-3xl font-bold text-white mb-2">Culturismo Coach AI</h1>
-          <p className="text-slate-400">{isLogin ? 'Accede a tu panel' : 'Únete y recibe créditos gratis'}</p>
+          <p className="text-[#a1a1a1]">{isLogin ? 'Accede a tu panel' : 'Únete y recibe créditos gratis'}</p>
         </div>
 
         {error && <div className="bg-red-900/50 border border-red-500 text-red-200 p-3 rounded mb-4 text-sm text-center">{error}</div>}
@@ -433,7 +433,7 @@ export default function Home() {
               <input
                 type="text"
                 placeholder="Nombre de usuario"
-                className="w-full p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+                className="w-full p-3 rounded-lg bg-[#1a1a1a] border border-[#2c2c2c] text-white placeholder-[#6b6b6b] focus:ring-2 focus:ring-[#00d4aa] focus:outline-none"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
@@ -444,7 +444,7 @@ export default function Home() {
             <input
               type="email"
               placeholder="Correo electrónico"
-              className="w-full p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+              className="w-full p-3 rounded-lg bg-[#1a1a1a] border border-[#2c2c2c] text-white placeholder-[#6b6b6b] focus:ring-2 focus:ring-[#00d4aa] focus:outline-none"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -454,7 +454,7 @@ export default function Home() {
             <input
               type="password"
               placeholder="Contraseña"
-              className="w-full p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+              className="w-full p-3 rounded-lg bg-[#1a1a1a] border border-[#2c2c2c] text-white placeholder-[#6b6b6b] focus:ring-2 focus:ring-[#00d4aa] focus:outline-none"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -462,7 +462,7 @@ export default function Home() {
           </div>
           <button
             type="submit"
-            className="w-full py-3 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white font-bold rounded-lg transition-all"
+            className="w-full py-3 bg-[#00d4aa] hover:bg-[#00bd99] text-white font-bold rounded-lg transition-all"
           >
             {isLogin ? 'INICIAR SESIÓN' : 'CREAR CUENTA'}
           </button>
@@ -471,7 +471,7 @@ export default function Home() {
         <div className="mt-6 text-center">
           <button
             onClick={() => { setIsLogin(!isLogin); setError(''); }}
-            className="text-sm text-slate-400 hover:text-slate-200 underline"
+            className="text-sm text-[#a1a1a1] hover:text-white underline"
           >
             {isLogin ? '¿No tienes cuenta? Regístrate gratis' : '¿Ya tienes cuenta? Inicia sesión'}
           </button>
