@@ -85,10 +85,6 @@ export default function Hero({ onLogin, onRegister }: HeroProps) {
           </button>
         </motion.div>
 
-        {/* Disclaimer */}
-        <p className="text-xs text-zinc-600 flex items-center gap-2">
-          <span className="text-amber-500">⚠️</span> Información educativa. No consejo médico.
-        </p>
       </div>
     </section>
   );
