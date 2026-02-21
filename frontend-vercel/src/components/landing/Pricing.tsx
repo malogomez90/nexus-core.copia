@@ -21,35 +21,59 @@ export default function Pricing({ onRegister }: PricingProps) {
   ];
 
   return (
-    <section id="pricing-section" className="py-20 px-6">
+    <section id="pricing-section" className="py-24 px-6">
       <div className="max-w-lg mx-auto text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-xs font-mono font-bold uppercase tracking-widest text-lime-400 mb-4"
+        >
+          Pricing
+        </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-5xl font-bold tracking-tighter mb-4 text-[#fafafa]"
+          transition={{ delay: 0.06 }}
+          className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-zinc-100"
         >
           Acceso completo
         </motion.h2>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mt-8 p-10 rounded-3xl relative overflow-hidden bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-all duration-300"
+          className="text-zinc-500 mb-10"
         >
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-lime-400 via-emerald-400 to-lime-400" />
+          Todo el conocimiento. Sin filtros. Sin censura.
+        </motion.p>
 
-          <p className="text-6xl font-extrabold tracking-tighter mb-1 text-[#fafafa]">
-            29€<span className="text-2xl font-normal text-zinc-500">/mes</span>
-          </p>
-          <p className="text-sm mb-8 text-zinc-500">Sin compromisos. Cancelación en cualquier momento.</p>
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.14 }}
+          className="relative overflow-hidden rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] transition-all duration-300 p-10"
+          style={{ boxShadow: '0 0 80px -20px rgba(163,230,53,0.08)' }}
+        >
+          {/* Top accent bar */}
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-lime-400/60 to-transparent" />
 
-          <div className="space-y-3 text-left mb-10">
+          {/* Price */}
+          <div className="mb-8">
+            <p className="text-7xl font-extrabold tracking-tight text-zinc-100">
+              29€<span className="text-3xl font-normal text-zinc-500">/mes</span>
+            </p>
+            <p className="text-sm mt-2 text-zinc-500 font-mono">Sin compromisos · Cancelación en cualquier momento</p>
+          </div>
+
+          {/* Features */}
+          <div className="space-y-3.5 text-left mb-10">
             {features.map((item) => (
               <div key={item} className="flex items-center gap-3">
-                <span className="text-lime-400">✓</span>
+                <span className="text-lime-400 flex-shrink-0" style={{ textShadow: '0 0 8px rgba(163,230,53,0.5)' }}>✓</span>
                 <span className="text-sm text-zinc-300">{item}</span>
               </div>
             ))}
@@ -57,7 +81,7 @@ export default function Pricing({ onRegister }: PricingProps) {
 
           <button
             onClick={scrollToAuth}
-            className="w-full py-4 text-base font-semibold rounded-xl bg-white text-black transition-all duration-200 hover:scale-[1.02]"
+            className="w-full py-4 text-base font-semibold rounded-xl bg-white text-black transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_-8px_rgba(255,255,255,0.4)] active:scale-[0.99]"
             style={{ boxShadow: '0 0 40px -10px rgba(255,255,255,0.3)' }}
           >
             Empezar ahora

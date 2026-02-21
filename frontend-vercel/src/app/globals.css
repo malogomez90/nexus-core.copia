@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
+  --background: #09090b;
   --foreground: #e4e4e7;
-  --background-secondary: #0a0a0a;
-  --border: rgba(255, 255, 255, 0.03);
+  --background-secondary: #0f0f12;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
   --accent: #a3e635;
   --accent-hover: #84cc16;
+  --accent-glow: rgba(163, 230, 53, 0.2);
   --muted: #52525b;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
@@ -21,6 +25,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom scrollbar */
@@ -33,12 +39,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 /* Selection */
@@ -49,13 +55,26 @@ body {
 
 /* Smooth transitions */
 * {
-  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+/* Glassmorphism card base */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Pulse glow animation for accent elements */
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 20px rgba(163, 230, 53, 0.1); }
-  50% { box-shadow: 0 0 40px rgba(163, 230, 53, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(163, 230, 53, 0.25); }
 }
 
 @keyframes float {
@@ -63,8 +82,18 @@ body {
   50% { transform: translateY(-6px); }
 }
 
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
 /* Dot pattern background */
 .bg-dot-pattern {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* Accent glow text */
+.text-accent-glow {
+  text-shadow: 0 0 20px rgba(163, 230, 53, 0.4);
 }

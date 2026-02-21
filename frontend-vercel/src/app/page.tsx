@@ -157,15 +157,15 @@ export default function Home() {
   // ================= VISTA: PANEL DE USUARIO (CHAT) =================
   if (userData) {
     return (
-      <div className="h-screen bg-[#050505] text-zinc-300 flex overflow-hidden">
+      <div className="h-screen bg-[#09090b] text-zinc-300 flex overflow-hidden">
         {/* SIDEBAR */}
         <aside className={`relative flex flex-col transition-all duration-300 ease-in-out ${sidebarOpen ? 'w-[272px]' : 'w-[56px]'}`}>
-          <div className="absolute inset-0 bg-[#0a0a0a] border-r border-white/[0.03]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/[0.01] to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-xl border-r border-white/[0.06]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none" />
 
           <div className="relative z-10 flex flex-col h-full">
             {/* Brand */}
-            <div className="h-14 flex items-center px-3 border-b border-white/[0.03]">
+            <div className="h-14 flex items-center px-3 border-b border-white/[0.06]">
               {sidebarOpen ? (
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
                   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}>
@@ -184,17 +184,17 @@ export default function Home() {
                   </svg>
                 </div>
               )}
-              <button
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className={`p-1.5 rounded-lg hover:bg-white/[0.04] text-zinc-600 hover:text-zinc-300 transition-colors flex-shrink-0 ${sidebarOpen ? '' : 'hidden'}`}
-              >
+                <button
+                  onClick={() => setSidebarOpen(!sidebarOpen)}
+                  className={`p-1.5 rounded-lg hover:bg-white/[0.06] text-zinc-600 hover:text-zinc-300 transition-colors flex-shrink-0 ${sidebarOpen ? '' : 'hidden'}`}
+                >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
             </div>
 
             {sidebarOpen ? (
               <div className="flex-1 flex flex-col px-3 py-3 overflow-hidden">
-                <button onClick={handleNewChat} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-zinc-300 hover:text-white bg-white/[0.02] hover:bg-white/[0.04] border border-white/[0.03] hover:border-white/[0.08] transition-all mb-5">
+                <button onClick={handleNewChat} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-zinc-300 hover:text-white bg-white/5 hover:bg-white/[0.08] border border-white/10 hover:border-white/[0.15] transition-all mb-5">
                   <svg className="w-4 h-4 text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
                   Nuevo Chat
                 </button>
@@ -216,26 +216,26 @@ export default function Home() {
                 <div className="space-y-1 px-2 mb-4">
                   <div className="flex items-center justify-between py-1.5">
                     <span className="text-[12px] text-zinc-600">Créditos restantes</span>
-                    <span className={`text-[13px] font-bold tabular-nums ${userData.credits_remaining > 10 ? 'text-lime-400' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>
+                    <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-lime-400' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>
                       {userData.credits_remaining}
                     </span>
                   </div>
-                  <div className="h-1 rounded-full bg-white/[0.03] overflow-hidden">
+                  <div className="h-1 rounded-full bg-white/[0.06] overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ${userData.credits_remaining > 10 ? 'bg-lime-400/60' : userData.credits_remaining > 0 ? 'bg-amber-400/60' : 'bg-red-400/60'}`}
+                      className={`h-full rounded-full transition-all duration-500 ${userData.credits_remaining > 10 ? 'bg-lime-400/70' : userData.credits_remaining > 0 ? 'bg-amber-400/70' : 'bg-red-400/70'}`}
                       style={{ width: `${Math.min(100, (userData.credits_remaining / 50) * 100)}%` }}
                     />
                   </div>
                   <div className="flex items-center justify-between py-1.5">
                     <span className="text-[12px] text-zinc-600">Modelo</span>
-                    <span className="text-[11px] text-zinc-500 font-mono bg-white/[0.02] px-2 py-0.5 rounded">Motor Experto</span>
+                    <span className="text-[11px] text-zinc-500 font-mono bg-white/5 border border-white/[0.06] px-2 py-0.5 rounded">Motor Experto</span>
                   </div>
                 </div>
 
                 <div className="flex-1" />
 
-                <div className="border-t border-white/[0.03] pt-3">
-                  <button onClick={handleLogout} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-zinc-600 hover:text-red-400 hover:bg-red-400/[0.04] transition-all">
+                <div className="border-t border-white/[0.06] pt-3">
+                  <button onClick={handleLogout} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-zinc-600 hover:text-red-400 hover:bg-red-400/[0.06] transition-all duration-200">
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                       <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" /><polyline points="16,17 21,12 16,7" /><line x1="21" y1="12" x2="9" y2="12" />
                     </svg>
@@ -245,10 +245,10 @@ export default function Home() {
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2 py-3">
-                <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg hover:bg-white/[0.04] text-zinc-600 hover:text-white transition-colors">
+                <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg hover:bg-white/[0.06] text-zinc-600 hover:text-white transition-colors">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 18l6-6-6-6" /></svg>
                 </button>
-                <button onClick={handleNewChat} className="p-2 rounded-lg hover:bg-white/[0.04] text-zinc-600 hover:text-white transition-colors" title="Nuevo Chat">
+                <button onClick={handleNewChat} className="p-2 rounded-lg hover:bg-white/[0.06] text-zinc-600 hover:text-white transition-colors" title="Nuevo Chat">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
                 </button>
               </div>
@@ -258,12 +258,13 @@ export default function Home() {
 
         {/* MAIN CHAT */}
         <main className="flex-1 flex flex-col min-w-0 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#050505] to-[#050505] pointer-events-none" />
-          <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-[radial-gradient(ellipse,rgba(163,230,53,0.02),transparent_70%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[#09090b] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-[radial-gradient(ellipse,rgba(163,230,53,0.025),transparent_70%)] pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] bg-[radial-gradient(ellipse,rgba(163,230,53,0.015),transparent_70%)] pointer-events-none" />
 
           <div className="relative z-10 flex flex-col h-full">
             {/* Header */}
-            <header className="h-14 flex items-center justify-between px-6 border-b border-white/[0.03] bg-[#0a0a0a]/70 backdrop-blur-md">
+            <header className="h-14 flex items-center justify-between px-6 border-b border-white/[0.06] bg-zinc-950/70 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-lime-400/10 border border-lime-400/10">
@@ -278,9 +279,9 @@ export default function Home() {
                   <span className="text-[11px] font-medium text-lime-400">Online</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/[0.03]">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
                 <svg className="w-3.5 h-3.5 text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                <span className={`text-[13px] font-semibold tabular-nums ${userData.credits_remaining > 10 ? 'text-white' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>{userData.credits_remaining}</span>
+                <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-lime-400' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>{userData.credits_remaining}</span>
                 <span className="text-[11px] text-zinc-600">créditos</span>
               </div>
             </header>
@@ -317,11 +318,11 @@ export default function Home() {
                           <span className="text-[12px] font-medium text-zinc-500">{message.role === 'assistant' ? 'Off-Label Data' : userData.username}</span>
                         </div>
                         {message.role === 'user' ? (
-                          <div className="bg-lime-400/[0.08] border border-lime-400/15 rounded-2xl rounded-tr-md px-4 py-3">
-                            <div className="whitespace-pre-wrap text-[14px] text-zinc-200 leading-relaxed">{message.content}</div>
+                          <div className="bg-lime-400/[0.07] border border-lime-400/[0.18] rounded-2xl rounded-tr-md px-4 py-3">
+                            <div className="whitespace-pre-wrap text-[14px] text-zinc-100 leading-relaxed">{message.content}</div>
                           </div>
                         ) : (
-                          <div className="bg-white/[0.02] border border-white/[0.03] rounded-2xl rounded-tl-md px-5 py-4">
+                          <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
                             <MessageContent content={message.content} sources={message.sources} technicalData={message.technical_data} />
                           </div>
                         )}
@@ -338,11 +339,11 @@ export default function Home() {
                           <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
                         </svg>
                       </div>
-                      <div className="bg-white/[0.02] border border-white/[0.03] rounded-2xl rounded-tl-md px-5 py-4">
-                        <div className="flex items-center gap-1">
-                          <div className="w-2 h-2 rounded-full bg-lime-400/60 animate-bounce" />
-                          <div className="w-2 h-2 rounded-full bg-lime-400/60 animate-bounce" style={{ animationDelay: '0.15s' }} />
-                          <div className="w-2 h-2 rounded-full bg-lime-400/60 animate-bounce" style={{ animationDelay: '0.3s' }} />
+                      <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
+                        <div className="flex items-center gap-1.5">
+                          <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" />
+                          <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
+                          <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
                         </div>
                       </div>
                     </div>
@@ -352,10 +353,10 @@ export default function Home() {
             </div>
 
             {/* Input */}
-            <div className="border-t border-white/[0.03] bg-[#0a0a0a]/50 backdrop-blur-md">
+            <div className="border-t border-white/[0.06] bg-zinc-950/60 backdrop-blur-xl">
               <div className="max-w-[800px] mx-auto px-6 py-4">
                 <form onSubmit={handleSendMessage}>
-                  <div className="flex items-end gap-3 bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.06] rounded-2xl px-4 py-3 transition-all duration-300">
+                  <div className="flex items-end gap-3 bg-white/5 border border-white/10 hover:border-white/[0.15] focus-within:border-white/[0.15] rounded-2xl px-4 py-3 transition-all duration-300 backdrop-blur-sm">
                     <input
                       type="text"
                       value={input}
@@ -390,7 +391,7 @@ export default function Home() {
 
   // ================= VISTA: LANDING PAGE =================
   return (
-    <div className="bg-[#050505] text-zinc-200 min-h-screen">
+    <div className="bg-[#09090b] text-zinc-200 min-h-screen">
       <Hero
         onLogin={() => setIsLogin(true)}
         onRegister={() => setIsLogin(false)}
@@ -399,22 +400,22 @@ export default function Home() {
       <Pricing onRegister={() => setIsLogin(false)} />
 
       {/* Testimonials */}
-      <section className="py-20 px-6">
+      <section className="py-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-12 text-center text-[#fafafa]">
+          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-14 text-center text-zinc-100">
             Lo que dicen usuarios reales
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               { quote: 'Esto es literalmente lo que necesitaba. ChatGPT me bloqueaba todo.', name: 'Juan', desc: 'Atleta competitivo' },
               { quote: 'Mi endocrino no entendía SHBG. La app me explicó todo en 2 minutos.', name: 'Miguel', desc: '2 años experiencia' },
               { quote: 'La diferencia entre foros y esto es como noche y día.', name: 'Carlos', desc: 'Investigador' },
             ].map((t) => (
-              <div key={t.name} className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-all duration-300">
-                <p className="text-sm mb-4 leading-relaxed text-zinc-400">&ldquo;{t.quote}&rdquo;</p>
-                <div className="border-t border-white/[0.03] pt-4">
-                  <p className="text-sm font-semibold text-[#fafafa]">{t.name}</p>
-                  <p className="text-xs text-zinc-600">{t.desc}</p>
+              <div key={t.name} className="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] hover:bg-white/[0.07] transition-all duration-300">
+                <p className="text-sm mb-5 leading-relaxed text-zinc-400">&ldquo;{t.quote}&rdquo;</p>
+                <div className="border-t border-white/[0.06] pt-4">
+                  <p className="text-sm font-semibold text-zinc-100">{t.name}</p>
+                  <p className="text-xs text-zinc-600 font-mono">{t.desc}</p>
                 </div>
               </div>
             ))}
