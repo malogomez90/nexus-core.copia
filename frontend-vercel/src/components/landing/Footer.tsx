@@ -34,7 +34,7 @@ export default function Footer({ onLogin, onRegister }: FooterProps) {
             Demo gratuita
           </button>
         </div>
-        <p className="mt-8 text-xs text-zinc-700">© 2026 DarkLabs.ai — Todos los derechos reservados.</p>
+        <p className="mt-8 text-xs text-zinc-700">© 2026 Off-Label Data — Todos los derechos reservados.</p>
       </div>
     </footer>
   );

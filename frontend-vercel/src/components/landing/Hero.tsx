@@ -30,7 +30,7 @@ export default function Hero({ onLogin, onRegister }: HeroProps) {
           style={{ boxShadow: '0 0 20px -5px rgba(163,230,53,0.3)' }}
         >
           <span className="w-2 h-2 rounded-full bg-lime-400 animate-pulse" />
-          Powered by Claude 4.5 Sonnet
+          Off-Label Data
         </motion.span>
 
         {/* Título */}
@@ -40,7 +40,7 @@ export default function Hero({ onLogin, onRegister }: HeroProps) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-5xl font-extrabold tracking-tighter md:text-7xl leading-[1.1] mb-4 text-[#fafafa]"
         >
-          DarkLabs.ai
+          Off-Label Data
         </motion.h1>
 
         <motion.p

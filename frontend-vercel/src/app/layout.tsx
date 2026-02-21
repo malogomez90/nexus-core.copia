@@ -21,7 +21,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DarkLabs.ai — Farmacología Deportiva sin Censura",
+  title: "Off-Label Data — Farmacología Deportiva sin Censura",
   description: "La base de datos farmacológica que los sistemas censuran. Compuestos, protocolos, interacciones y analíticas deportivas con IA.",
 };
 

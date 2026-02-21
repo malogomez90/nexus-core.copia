@@ -43,7 +43,7 @@ export default function Home() {
   const welcomeMessage = (): Message => ({
     id: 'welcome',
     role: 'assistant',
-    content: 'Bienvenido a DarkLabs.ai. Puedo ayudarte con farmacología deportiva, protocolos, interacciones entre compuestos, interpretación de analíticas y más. ¿Qué necesitas saber?',
+    content: 'Bienvenido a Off-Label Data. Puedo ayudarte con farmacología deportiva, protocolos, interacciones entre compuestos, interpretación de analíticas y más. ¿Qué necesitas saber?',
     timestamp: new Date(),
   });
 
@@ -174,7 +174,7 @@ export default function Home() {
                     </svg>
                   </div>
                   <span className="text-[15px] font-semibold text-white tracking-tight">
-                    DarkLabs<span className="text-lime-400">.ai</span>
+                    Off-Label <span className="text-lime-400">Data</span>
                   </span>
                 </div>
               ) : (
@@ -228,7 +228,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center justify-between py-1.5">
                     <span className="text-[12px] text-zinc-600">Modelo</span>
-                    <span className="text-[11px] text-zinc-500 font-mono bg-white/[0.02] px-2 py-0.5 rounded">Claude 4.5 Sonnet</span>
+                    <span className="text-[11px] text-zinc-500 font-mono bg-white/[0.02] px-2 py-0.5 rounded">Motor Experto</span>
                   </div>
                 </div>
 
@@ -271,7 +271,7 @@ export default function Home() {
                       <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
                     </svg>
                   </div>
-                  <h2 className="text-[14px] font-semibold text-white">DarkLabs AI</h2>
+                  <h2 className="text-[14px] font-semibold text-white">Off-Label Data</h2>
                 </div>
                 <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-lime-400/5 border border-lime-400/10">
                   <div className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
@@ -314,7 +314,7 @@ export default function Home() {
                       </div>
                       <div className={`min-w-0 ${message.role === 'user' ? 'max-w-[75%]' : 'max-w-[90%] flex-1'}`}>
                         <div className={`flex items-center gap-2 mb-1.5 ${message.role === 'user' ? 'justify-end' : ''}`}>
-                          <span className="text-[12px] font-medium text-zinc-500">{message.role === 'assistant' ? 'DarkLabs AI' : userData.username}</span>
+                          <span className="text-[12px] font-medium text-zinc-500">{message.role === 'assistant' ? 'Off-Label Data' : userData.username}</span>
                         </div>
                         {message.role === 'user' ? (
                           <div className="bg-lime-400/[0.08] border border-lime-400/15 rounded-2xl rounded-tr-md px-4 py-3">
@@ -378,7 +378,7 @@ export default function Home() {
                   {userData.credits_remaining <= 0 && (
                     <p className="text-center text-red-400/70 text-[12px] mt-2.5">Sin créditos disponibles. Contacta al administrador.</p>
                   )}
-                  <p className="text-center text-[11px] text-zinc-700 mt-2">DarkLabs AI — Información educativa, no consejo médico. Verifica siempre con un profesional.</p>
+                  <p className="text-center text-[11px] text-zinc-700 mt-2">Off-Label Data — Información educativa, no consejo médico. Verifica siempre con un profesional.</p>
                 </form>
               </div>
             </div>

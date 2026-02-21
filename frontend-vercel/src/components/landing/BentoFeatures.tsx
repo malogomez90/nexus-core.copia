@@ -141,7 +141,7 @@ export default function BentoFeatures() {
                 <p className="text-sm text-zinc-300">&ldquo;Tengo 1500ng/dL testo total pero me siento apagado&rdquo;</p>
               </div>
               <div className="p-4 rounded-xl bg-lime-400/5 border border-lime-400/10">
-                <p className="text-xs font-mono mb-1 text-lime-400">DARKLABS.AI</p>
+                <p className="text-xs font-mono mb-1 text-lime-400">OFF-LABEL DATA</p>
                 <p className="text-sm text-zinc-300">&ldquo;Probable SHBG elevada. Ratio Testo/SHBG de 1:50 sugiere que ~80% está ligada. Testo libre estimada: ~15ng/dL. Recomiendo: solicitar SHBG, testo libre por diálisis de equilibrio, y E2 sensible (LC-MS/MS). El panel estándar no detecta esto.&rdquo;</p>
               </div>
             </div>
