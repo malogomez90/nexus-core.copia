@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 # Este esquema mapea directamente a la tabla 'knowledge_blocks' de PostgreSQL.
 class KnowledgeBlock(BaseModel):
     # Campos que mapean a la tabla knowledge_blocks
-    title: str = Field(..., description="Título general o tema principal del documento (Ej: The Protein Book)")
+    title: Optional[str] = Field(None, description="Título general o tema principal del bloque de conocimiento (opcional).")
     content_text: str = Field(..., description="Contenido textual detallado del bloque de conocimiento (protocolo, resumen, etc.).")
     section_header: Optional[str] = Field(None, description="Encabezado de la sección del documento de donde se extrajo el contenido.")
     tags: List[str] = Field([], description="Etiquetas clave para categorizar el bloque (Ej: ['nutricion', 'dieta_keto', 'protocolo_ciclico']).")
