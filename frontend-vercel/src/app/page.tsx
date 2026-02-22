@@ -146,7 +146,10 @@ export default function Home() {
           setUserData(prev => prev ? { ...prev, credits_remaining: metadata.credits_remaining } : null);
         },
         (errorMsg) => {
-          if (errorMsg.includes('402') || errorMsg.toLowerCase().includes('credits')) {
+          if (errorMsg.includes('429') || errorMsg.toLowerCase().includes('rate limit')) {
+            setError("Has alcanzado el límite de consultas por hora. Espera un momento.");
+            setMessages(prev => prev.filter(m => m.id !== assistantId));
+          } else if (errorMsg.includes('402') || errorMsg.toLowerCase().includes('credits')) {
             setError("Te has quedado sin créditos. Recarga para seguir.");
             setUserData(prev => prev ? { ...prev, credits_remaining: 0 } : null);
             setMessages(prev => prev.filter(m => m.id !== assistantId));

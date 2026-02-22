@@ -13,6 +13,7 @@ from db import get_conn
 from auth_utils import verify_password, get_password_hash, create_access_token, get_current_user
 from search_service import search_service
 from expert_query import generate_answer, generate_answer_stream, AnthropicAPIError, UnknownAnthropicCallError
+from rate_limit import check_rate_limit
  
 # 1. Cargar secretos (Cargado en mcp/auth_utils.py para asegurar su disponibilidad en SECRET_KEY)
 
@@ -108,6 +109,9 @@ async def search_knowledge(request: QueryRequest, current_user: dict = Depends(g
     if current_user['credits'] < 1:
         raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="⚠️ Sin créditos. Recarga tu cuenta.")
 
+    # 1.5 Rate limiting
+    check_rate_limit(current_user)
+
     # 2. Ejecutar Búsqueda Híbrida (asíncrona)
     # 2. Ejecutar Búsqueda Híbrida y Generar Respuesta de la IA
     results = []
@@ -175,6 +179,9 @@ async def search_knowledge_stream(request: QueryRequest, current_user: dict = De
     # 1. Comprobación de Créditos
     if current_user['credits'] < 1:
         raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="⚠️ Sin créditos. Recarga tu cuenta.")
+
+    # 1.5 Rate limiting
+    check_rate_limit(current_user)
 
     async def event_generator():
         # 2. Ejecutar Búsqueda Híbrida

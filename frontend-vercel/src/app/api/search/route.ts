@@ -57,6 +57,13 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      if (response.status === 429) {
+        return NextResponse.json(
+          { error: errorData.detail || 'Rate limit exceeded' },
+          { status: 429 }
+        );
+      }
+
       return NextResponse.json(
         { error: errorData.detail || 'Search failed' },
         { status: response.status }

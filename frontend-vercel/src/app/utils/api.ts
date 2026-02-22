@@ -93,6 +93,8 @@ async function handleErrorResponse(response: Response): Promise<void> {
   } else if (response.status === 402) {
     const isCreditsError = errorBody?.error?.toLowerCase().includes("credits") || errorBody?.error?.includes("créditos");
     throw new Error(isCreditsError ? "INSUFFICIENT_CREDITS" : (errorBody?.error || "Payment Required"));
+  } else if (response.status === 429) {
+    throw new Error("RATE_LIMITED");
   } else {
     throw new Error(errorBody?.error || `Error en el backend: ${response.statusText}`);
   }

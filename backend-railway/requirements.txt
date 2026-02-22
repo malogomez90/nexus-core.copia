@@ -12,6 +12,9 @@ httpx
 brave-search
 psycopg2-binary
 
+# Rate limiting
+upstash-redis
+
 # Seguridad y Autenticación
 passlib[bcrypt]
 bcrypt==4.0.1
