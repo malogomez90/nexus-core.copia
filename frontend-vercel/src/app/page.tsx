@@ -2,7 +2,7 @@
 
 import { useState, FormEvent, useEffect } from 'react';
 import MessageContent from './MessageContent';
-import { login, register, logout, getCurrentUser, search, User, Source } from './utils/api';
+import { login, register, logout, getCurrentUser, searchStream, User, Source, ResultItem } from './utils/api';
 import Hero from '@/components/landing/Hero';
 import BentoFeatures from '@/components/landing/BentoFeatures';
 import Pricing from '@/components/landing/Pricing';
@@ -116,34 +116,60 @@ export default function Home() {
     if (!input.trim() || loading) return;
 
     const userMessage: Message = { id: Date.now().toString(), role: 'user', content: input, timestamp: new Date() };
-    setMessages(prev => [...prev, userMessage]);
+    const assistantId = `ai-${Date.now() + 1}`;
+    setMessages(prev => [...prev, userMessage, {
+      id: assistantId, role: 'assistant', content: '', timestamp: new Date(),
+    }]);
     const userInput = input;
     setInput('');
     setLoading(true);
 
     try {
-      const data = await search(userInput);
-      setUserData(prev => prev ? { ...prev, credits_remaining: data.credits_remaining } : null);
-      setMessages(prev => [...prev, {
-        id: `ai-${Date.now()}`, role: 'assistant', content: data.answer || 'No pude generar una respuesta para esa consulta.',
-        timestamp: new Date(), sources: data.sources, technical_data: data.technical_data,
-      }]);
+      await searchStream(
+        userInput,
+        (chunk) => {
+          setMessages(prev => prev.map(m =>
+            m.id === assistantId ? { ...m, content: m.content + chunk } : m
+          ));
+        },
+        (metadata) => {
+          const sources: Source[] | undefined = metadata.results?.map((r: ResultItem) => ({
+            title: r[0],
+            pages: r[1],
+            content: r[2],
+          }));
+          setMessages(prev => prev.map(m =>
+            m.id === assistantId
+              ? { ...m, sources, technical_data: metadata.technical_data }
+              : m
+          ));
+          setUserData(prev => prev ? { ...prev, credits_remaining: metadata.credits_remaining } : null);
+        },
+        (errorMsg) => {
+          if (errorMsg.includes('402') || errorMsg.toLowerCase().includes('credits')) {
+            setError("Te has quedado sin créditos. Recarga para seguir.");
+            setUserData(prev => prev ? { ...prev, credits_remaining: 0 } : null);
+            setMessages(prev => prev.filter(m => m.id !== assistantId));
+          } else if (errorMsg.includes('401') || errorMsg.toLowerCase().includes('unauthorized')) {
+            setError("Sesión caducada. Por favor, vuelve a iniciar sesión.");
+            setUserData(null);
+            localStorage.removeItem(MESSAGES_STORAGE_KEY);
+          } else {
+            setMessages(prev => prev.map(m =>
+              m.id === assistantId
+                ? { ...m, content: 'Hubo un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.' }
+                : m
+            ));
+          }
+        }
+      );
     } catch (err: any) {
       console.error(err);
-      if (err.message === "INSUFFICIENT_CREDITS") {
-        setError("Te has quedado sin créditos. Recarga para seguir.");
-        setUserData(prev => prev ? { ...prev, credits_remaining: 0 } : null);
-      } else if (err.message.includes("Unauthorized") || err.message.includes("Invalid or expired token")) {
-        setError("Sesión caducada. Por favor, vuelve a iniciar sesión.");
-        setUserData(null);
-        localStorage.removeItem(MESSAGES_STORAGE_KEY);
-      } else {
-        setError("Error de conexión con el servidor: " + err.message);
-        setMessages(prev => [...prev, {
-          id: `error-${Date.now()}`, role: 'assistant', content: 'Hubo un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.',
-          timestamp: new Date(),
-        }]);
-      }
+      setMessages(prev => prev.map(m =>
+        m.id === assistantId
+          ? { ...m, content: 'Hubo un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.' }
+          : m
+      ));
     } finally {
       setLoading(false);
     }
@@ -323,7 +349,15 @@ export default function Home() {
                           </div>
                         ) : (
                           <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
-                            <MessageContent content={message.content} sources={message.sources} technicalData={message.technical_data} />
+                            {!message.content && loading ? (
+                              <div className="flex items-center gap-1.5">
+                                <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" />
+                                <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
+                                <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
+                              </div>
+                            ) : (
+                              <MessageContent content={message.content} sources={message.sources} technicalData={message.technical_data} />
+                            )}
                           </div>
                         )}
                       </div>
@@ -331,24 +365,6 @@ export default function Home() {
                   </div>
                 ))}
 
-                {loading && (
-                  <div className="mb-8">
-                    <div className="flex gap-3">
-                      <div className="w-8 h-8 rounded-[10px] flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.15)' }}>
-                        <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
-                        </svg>
-                      </div>
-                      <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" />
-                          <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
-                          <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
 
