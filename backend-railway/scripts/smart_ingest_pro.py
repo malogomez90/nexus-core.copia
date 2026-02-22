@@ -16,13 +16,14 @@ load_dotenv()
 MODELO = "claude-sonnet-4-5-20250929"
 client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
-# --- CONEXIÓN DIRECTA A RAILWAY (producción) ---
-# Pega aquí tu URL de Railway (pestaña Connect -> TCP Proxy URL)
-RAILWAY_DB_URL = "postgresql://postgres:PXHwKimWSRzmOOoTYWqCFGhoxHnGZLjm@trolley.proxy.rlwy.net:55111/railway"
+RAILWAY_DB_URL = os.getenv("RAILWAY_DB_URL", "")
 
 def get_railway_connection():
-    """Conecta directo a Railway ignorando el .env local."""
-    print(f"🔌 Conectando a Railway: {RAILWAY_DB_URL.split('@')[1]}")
+    """Conecta a Railway usando la URL de la variable de entorno."""
+    if not RAILWAY_DB_URL:
+        raise RuntimeError("RAILWAY_DB_URL no configurada en .env")
+    host_info = RAILWAY_DB_URL.split('@')[1] if '@' in RAILWAY_DB_URL else 'unknown'
+    print(f"Conectando a Railway: {host_info}")
     conn = psycopg2.connect(RAILWAY_DB_URL)
     conn.autocommit = True
     return conn

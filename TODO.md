@@ -9,7 +9,8 @@ Fecha: domingo, 15 de febrero de 2026
 - [ ] **Optimización de rendimiento**: Implementar lazy loading para componentes no críticos
 - [ ] **Manejo de errores**: Mejorar la cobertura de error boundaries en componentes hijos
 - [ ] **Tipado**: Añadir tipos más estrictos en componentes y utilidades
-- [ ] **Accesibilidad**: Añadir etiquetas ARIA adicionales y mejorar navegación por teclado
+- [ ] **Accesibilidad**: Añadir etiquetas ARIA adicionales y mejorar navegación por teclado — considerar **Radix UI** (componentes headless accesibles: modales, dropdowns, toasts) para reemplazar HTML básico actual
+- [ ] **Streaming de respuestas**: Implementar streaming token a token con **Vercel AI SDK** (`ai` package + hook `useChat`) consumiendo el endpoint `/search-stream` ya existente en el backend — mejora UX mostrando la respuesta en tiempo real como ChatGPT
 - [ ] **SEO**: Añadir metadatos dinámicos para compartir en redes sociales
 - [ ] **Internacionalización**: Preparar la aplicación para múltiples idiomas
 - [ ] **Testing**: Añadir pruebas unitarias y de integración para componentes críticos
@@ -18,7 +19,7 @@ Fecha: domingo, 15 de febrero de 2026
 - [ ] **Validación de entrada**: Añadir validación más estricta para todos los endpoints
 - [ ] **Logging**: Implementar logging estructurado con niveles adecuados
 - [ ] **Seguridad**: Añadir protección contra ataques comunes (SQL injection, XSS, etc.)
-- [ ] **Rate limiting**: Implementar límites de tasa para proteger contra abuso
+- [ ] **Rate limiting**: Implementar límites de tasa para proteger contra abuso — usar **Upstash Redis** (serverless, sin infraestructura propia) integrado con el sistema de usuarios JWT existente (ej: 20 consultas/hora en plan gratuito, protege cuota de Anthropic API)
 - [ ] **Documentación**: Mejorar la documentación de la API con ejemplos
 - [ ] **Testing**: Añadir pruebas unitarias y de integración para endpoints críticos
 

@@ -16,8 +16,9 @@ from dotenv import load_dotenv
 # Usamos la ruta dinámica para el archivo .env, asegurando que siempre se encuentre en la raíz.
 load_dotenv(Path(__file__).resolve().parent.parent / '.env')
 
-# Blindaje de Clave: Fallback robusto para SECRET_KEY si no está en el .env.
-SECRET_KEY = os.getenv("SECRET_KEY", "dev_default_key")
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY no configurada. Añádela al .env antes de arrancar.")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 60))
 

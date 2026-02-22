@@ -22,9 +22,7 @@ def get_conn():
         conn = psycopg2.connect(**DB_CONFIG)
         conn.autocommit = True
         return conn
-    except psycopg2.Error as e:
-        # Esto asegura que cualquier error de conexión DB se traduzca en un error HTTP 500
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Error de conexión a BD: {e}")
     except Exception as e:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Error inesperado al conectar a BD: {e}")
+        print(f"[DB ERROR] {e}")
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Error de conexión con la base de datos.")
 

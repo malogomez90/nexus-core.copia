@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, FormEvent, useEffect } from 'react';
+import { useState, useRef, FormEvent, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import MessageContent from './MessageContent';
-import { login, register, logout, getCurrentUser, searchStream, createCheckoutSession, createPortalSession, User, Source, ResultItem } from './utils/api';
+import { login, register, logout, getCurrentUser, searchStream, createCheckoutSession, createPortalSession, User, Source, StreamMetadata } from './utils/api';
 
 const Hero = dynamic(() => import('@/components/landing/Hero'));
 const BentoFeatures = dynamic(() => import('@/components/landing/BentoFeatures'));
@@ -17,7 +17,7 @@ type Message = {
   content: string;
   timestamp: Date;
   sources?: Source[];
-  technical_data?: Record<string, any>;
+  technical_data?: Record<string, unknown>;
 };
 
 const MESSAGES_STORAGE_KEY = 'chat_messages';
@@ -33,6 +33,7 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     loadUserSession();
@@ -47,6 +48,7 @@ export default function Home() {
     if (userData && messages.length > 0) {
       localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(messages));
     }
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, userData]);
 
   const welcomeMessage = (): Message => ({
@@ -56,19 +58,30 @@ export default function Home() {
     timestamp: new Date(),
   });
 
+  const loadMessagesFromStorage = (): Message[] | null => {
+    try {
+      const saved = localStorage.getItem(MESSAGES_STORAGE_KEY);
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return null;
+      return parsed.map((m: Record<string, unknown>) => ({
+        ...m,
+        timestamp: new Date(m.timestamp as string),
+      })) as Message[];
+    } catch {
+      localStorage.removeItem(MESSAGES_STORAGE_KEY);
+      return null;
+    }
+  };
+
   const loadUserSession = async () => {
     try {
       const user = await getCurrentUser();
       setUserData(user);
-      const savedMessages = localStorage.getItem(MESSAGES_STORAGE_KEY);
-      if (savedMessages) {
-        const parsed = JSON.parse(savedMessages);
-        setMessages(parsed.map((m: any) => ({ ...m, timestamp: new Date(m.timestamp) })));
-      } else {
-        setMessages([welcomeMessage()]);
-      }
+      const saved = loadMessagesFromStorage();
+      setMessages(saved ?? [welcomeMessage()]);
     } catch {
-      console.log('No active session');
+      // No active session
     }
   };
 
@@ -81,9 +94,8 @@ export default function Home() {
       const user = await getCurrentUser();
       setUserData(user);
       setMessages([welcomeMessage()]);
-    } catch (err: any) {
-      console.error(err);
-      setError(`Error: ${err.message || 'Fallo desconocido'}`);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Fallo desconocido');
     }
   };
 
@@ -94,30 +106,21 @@ export default function Home() {
       await login(email, password);
       const user = await getCurrentUser();
       setUserData(user);
-      const savedMessages = localStorage.getItem(MESSAGES_STORAGE_KEY);
-      if (savedMessages) {
-        const parsed = JSON.parse(savedMessages);
-        setMessages(parsed.map((m: any) => ({ ...m, timestamp: new Date(m.timestamp) })));
-      } else {
-        setMessages([welcomeMessage()]);
-      }
+      const saved = loadMessagesFromStorage();
+      setMessages(saved ?? [welcomeMessage()]);
     } catch {
       setError('Credenciales incorrectas.');
     }
   };
 
   const handleLogout = async () => {
-    try {
-      await logout();
-      setUserData(null);
-      setMessages([]);
-      setInput('');
-      setError('');
-      localStorage.removeItem(MESSAGES_STORAGE_KEY);
-      setIsLogin(true);
-    } catch (err) {
-      console.error('Logout error:', err);
-    }
+    try { await logout(); } catch { /* ignore */ }
+    setUserData(null);
+    setMessages([]);
+    setInput('');
+    setError('');
+    localStorage.removeItem(MESSAGES_STORAGE_KEY);
+    setIsLogin(true);
   };
 
   const handleSendMessage = async (e: FormEvent) => {
@@ -141,11 +144,11 @@ export default function Home() {
             m.id === assistantId ? { ...m, content: m.content + chunk } : m
           ));
         },
-        (metadata) => {
-          const sources: Source[] | undefined = metadata.results?.map((r: ResultItem) => ({
+        (metadata: StreamMetadata) => {
+          const sources: Source[] | undefined = metadata.results?.map((r) => ({
             title: r[0],
             pages: r[1],
-            content: r[2],
+            content: r[2] as string,
           }));
           setMessages(prev => prev.map(m =>
             m.id === assistantId
@@ -175,8 +178,7 @@ export default function Home() {
           }
         }
       );
-    } catch (err: any) {
-      console.error(err);
+    } catch {
       setMessages(prev => prev.map(m =>
         m.id === assistantId
           ? { ...m, content: 'Hubo un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.' }
@@ -403,7 +405,7 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
-
+                <div ref={messagesEndRef} />
               </div>
             </div>
 
@@ -417,16 +419,18 @@ export default function Home() {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="Pregunta sobre compuestos, protocolos, analíticas..."
+                      aria-label="Escribe tu consulta"
                       className="flex-1 bg-transparent text-[14px] text-zinc-200 placeholder-zinc-600 focus:outline-none leading-relaxed"
                       disabled={loading || userData.credits_remaining <= 0}
                     />
                     <button
                       type="submit"
+                      aria-label="Enviar mensaje"
                       disabled={loading || !input.trim() || userData.credits_remaining <= 0}
                       className="p-2 rounded-xl text-black bg-lime-400 transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed flex-shrink-0 hover:bg-lime-300"
                       style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}
                     >
-                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg className="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22,2 15,22 11,13 2,9" />
                       </svg>
                     </button>
