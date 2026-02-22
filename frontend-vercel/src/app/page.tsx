@@ -1,13 +1,15 @@
 'use client';
 
 import { useState, FormEvent, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import MessageContent from './MessageContent';
 import { login, register, logout, getCurrentUser, searchStream, createCheckoutSession, createPortalSession, User, Source, ResultItem } from './utils/api';
-import Hero from '@/components/landing/Hero';
-import BentoFeatures from '@/components/landing/BentoFeatures';
-import Pricing from '@/components/landing/Pricing';
-import Footer from '@/components/landing/Footer';
-import AuthForm from '@/components/auth/AuthForm';
+
+const Hero = dynamic(() => import('@/components/landing/Hero'));
+const BentoFeatures = dynamic(() => import('@/components/landing/BentoFeatures'));
+const Pricing = dynamic(() => import('@/components/landing/Pricing'));
+const Footer = dynamic(() => import('@/components/landing/Footer'));
+const AuthForm = dynamic(() => import('@/components/auth/AuthForm'));
 
 type Message = {
   id: string;

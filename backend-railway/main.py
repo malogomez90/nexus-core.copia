@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException, Depends, Request, status
 from fastapi.responses import StreamingResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr, field_validator
 from psycopg2.extras import RealDictCursor
 
 # Importamos servicios y utilidades refactorizadas
@@ -37,12 +37,41 @@ app.add_middleware(
 
 # Modelos de datos
 class UserRegister(BaseModel):
-    email: str
+    email: EmailStr
     password: str
     full_name: str
 
+    @field_validator('password')
+    @classmethod
+    def password_strength(cls, v: str) -> str:
+        if len(v) < 6:
+            raise ValueError('La contraseña debe tener al menos 6 caracteres')
+        if len(v) > 128:
+            raise ValueError('La contraseña es demasiado larga')
+        return v
+
+    @field_validator('full_name')
+    @classmethod
+    def name_length(cls, v: str) -> str:
+        v = v.strip()
+        if not v or len(v) < 2:
+            raise ValueError('El nombre debe tener al menos 2 caracteres')
+        if len(v) > 100:
+            raise ValueError('El nombre es demasiado largo')
+        return v
+
 class QueryRequest(BaseModel):
     query: str
+
+    @field_validator('query')
+    @classmethod
+    def query_valid(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError('La consulta no puede estar vacía')
+        if len(v) > 2000:
+            raise ValueError('La consulta es demasiado larga (máx. 2000 caracteres)')
+        return v
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 

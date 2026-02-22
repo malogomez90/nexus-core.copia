@@ -15,6 +15,9 @@ psycopg2-binary
 # Rate limiting
 upstash-redis
 
+# Validación de email
+email-validator
+
 # Pagos
 stripe
 
