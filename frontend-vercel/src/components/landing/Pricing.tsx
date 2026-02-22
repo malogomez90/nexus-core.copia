@@ -9,18 +9,17 @@ interface PricingProps {
 }
 
 export default function Pricing({ onRegister }: PricingProps) {
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
 
-  const handleSubscribe = async () => {
-    setCheckoutLoading(true);
+  const handleSubscribe = async (plan: string) => {
+    setCheckoutLoading(plan);
     try {
       const url = await createCheckoutSession();
       window.location.href = url;
     } catch {
       onRegister();
-      document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' });
     } finally {
-      setCheckoutLoading(false);
+      setCheckoutLoading(null);
     }
   };
 
@@ -34,7 +33,7 @@ export default function Pricing({ onRegister }: PricingProps) {
 
   return (
     <section id="pricing-section" className="py-24 px-6">
-      <div className="max-w-lg mx-auto text-center">
+      <div className="max-w-3xl mx-auto text-center">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,44 +61,85 @@ export default function Pricing({ onRegister }: PricingProps) {
           Todo el conocimiento. Sin filtros. Sin censura.
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.14 }}
-          className="relative overflow-hidden rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] transition-all duration-300 p-10"
-          style={{ boxShadow: '0 0 80px -20px rgba(163,230,53,0.08)' }}
-        >
-          {/* Top accent bar */}
-          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-lime-400/60 to-transparent" />
-
-          {/* Price */}
-          <div className="mb-8">
-            <p className="text-7xl font-extrabold tracking-tight text-zinc-100">
-              29€<span className="text-3xl font-normal text-zinc-500">/mes</span>
-            </p>
-            <p className="text-sm mt-2 text-zinc-500 font-mono">Sin compromisos · Cancelación en cualquier momento</p>
-          </div>
-
-          {/* Features */}
-          <div className="space-y-3.5 text-left mb-10">
-            {features.map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <span className="text-lime-400 flex-shrink-0" style={{ textShadow: '0 0 8px rgba(163,230,53,0.5)' }}>✓</span>
-                <span className="text-sm text-zinc-300">{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <button
-            onClick={handleSubscribe}
-            disabled={checkoutLoading}
-            className="w-full py-4 text-base font-semibold rounded-xl bg-white text-black transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_-8px_rgba(255,255,255,0.4)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
-            style={{ boxShadow: '0 0 40px -10px rgba(255,255,255,0.3)' }}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Monthly Plan */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.14 }}
+            className="relative overflow-hidden rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] transition-all duration-300 p-8"
           >
-            {checkoutLoading ? 'Redirigiendo...' : 'Empezar ahora'}
-          </button>
-        </motion.div>
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-500 mb-6">Mensual</p>
+            <div className="mb-6">
+              <p className="text-5xl font-extrabold tracking-tight text-zinc-100">
+                29€<span className="text-xl font-normal text-zinc-500">/mes</span>
+              </p>
+              <p className="text-sm mt-2 text-zinc-600 font-mono">Sin compromisos</p>
+            </div>
+
+            <div className="space-y-3 text-left mb-8">
+              {features.map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <span className="text-lime-400 flex-shrink-0" style={{ textShadow: '0 0 8px rgba(163,230,53,0.5)' }}>✓</span>
+                  <span className="text-sm text-zinc-300">{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={() => handleSubscribe('monthly')}
+              disabled={checkoutLoading !== null}
+              className="w-full py-3.5 text-sm font-semibold rounded-xl border border-white/20 text-zinc-200 transition-all duration-200 hover:bg-white/5 hover:border-white/30 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {checkoutLoading === 'monthly' ? 'Redirigiendo...' : 'Empezar ahora'}
+            </button>
+          </motion.div>
+
+          {/* Annual Plan */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="relative overflow-hidden rounded-3xl bg-white/5 backdrop-blur-md border border-lime-400/20 hover:border-lime-400/30 transition-all duration-300 p-8"
+            style={{ boxShadow: '0 0 80px -20px rgba(163,230,53,0.08)' }}
+          >
+            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-lime-400/60 to-transparent" />
+
+            <div className="flex items-center justify-between mb-6">
+              <p className="text-xs font-mono font-bold uppercase tracking-widest text-lime-400">Anual</p>
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-lime-400/15 text-lime-400 border border-lime-400/25">
+                Ahorra 30%
+              </span>
+            </div>
+
+            <div className="mb-6">
+              <p className="text-5xl font-extrabold tracking-tight text-zinc-100">
+                20€<span className="text-xl font-normal text-zinc-500">/mes</span>
+              </p>
+              <p className="text-sm mt-2 text-zinc-600 font-mono">240€ facturados anualmente</p>
+            </div>
+
+            <div className="space-y-3 text-left mb-8">
+              {features.map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <span className="text-lime-400 flex-shrink-0" style={{ textShadow: '0 0 8px rgba(163,230,53,0.5)' }}>✓</span>
+                  <span className="text-sm text-zinc-300">{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={() => handleSubscribe('annual')}
+              disabled={checkoutLoading !== null}
+              className="w-full py-3.5 text-sm font-semibold rounded-xl bg-white text-black transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_-8px_rgba(255,255,255,0.4)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+              style={{ boxShadow: '0 0 40px -10px rgba(255,255,255,0.3)' }}
+            >
+              {checkoutLoading === 'annual' ? 'Redirigiendo...' : 'Más popular — Empezar ahora'}
+            </button>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

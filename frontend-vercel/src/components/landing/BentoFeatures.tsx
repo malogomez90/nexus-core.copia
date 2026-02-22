@@ -4,9 +4,39 @@ import { motion } from 'framer-motion';
 
 export default function BentoFeatures() {
   const problems = [
-    { label: 'ChatGPT', text: '"No puedo dar información sobre ciclos de esteroides"', color: '#f87171' },
-    { label: 'Médicos', text: '"300ng/dL es normal, no te preocupes"', color: '#fb923c' },
-    { label: 'Foros', text: '"Copy-paste de 2015"', color: '#fbbf24' },
+    {
+      label: 'ChatGPT',
+      text: '"No puedo dar información sobre ciclos de esteroides"',
+      color: '#f87171',
+      icon: (
+        <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="9" cy="16" r="1.5" fill="currentColor" /><circle cx="15" cy="16" r="1.5" fill="currentColor" />
+          <path d="M8 11V7a4 4 0 018 0v4" /><line x1="4" y1="4" x2="20" y2="20" strokeWidth="2" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Médicos',
+      text: '"300ng/dL es normal, no te preocupes"',
+      color: '#fb923c',
+      icon: (
+        <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4.8 2.3A2 2 0 006 7h0a2 2 0 002-2 2 2 0 00-3.2-2.7" /><path d="M4.2 5.2A2 2 0 002 7.5V8a2 2 0 002 2h0" />
+          <path d="M8 8a6 6 0 006 6v4a2 2 0 004 0v-4" /><path d="M18 8a6 6 0 00-6-6" /><circle cx="18" cy="8" r="3" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Foros',
+      text: '"Copy-paste de 2015"',
+      color: '#fbbf24',
+      icon: (
+        <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+          <circle cx="12" cy="10" r="3" /><path d="M12 7V5" /><path d="M12 15v-2" />
+        </svg>
+      ),
+    },
   ];
 
   const needs = [
@@ -66,9 +96,10 @@ export default function BentoFeatures() {
                 className="p-5 rounded-2xl flex items-start gap-4 bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] transition-all duration-300"
               >
                 <span
-                  className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg flex-shrink-0 tracking-widest uppercase"
+                  className="flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg flex-shrink-0 tracking-widest uppercase"
                   style={{ backgroundColor: `${item.color}12`, color: item.color, border: `1px solid ${item.color}28` }}
                 >
+                  {item.icon}
                   {item.label}
                 </span>
                 <p className="font-mono text-sm text-zinc-400 leading-relaxed">{item.text}</p>

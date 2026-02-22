@@ -33,6 +33,8 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [pendingQuery, setPendingQuery] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,6 +52,13 @@ export default function Home() {
     }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, userData]);
+
+  useEffect(() => {
+    if (userData) return;
+    const onScroll = () => setScrolled(window.scrollY > 100);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [userData]);
 
   const welcomeMessage = (): Message => ({
     id: 'welcome',
@@ -94,6 +103,10 @@ export default function Home() {
       const user = await getCurrentUser();
       setUserData(user);
       setMessages([welcomeMessage()]);
+      if (pendingQuery) {
+        setInput(pendingQuery);
+        setPendingQuery('');
+      }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Fallo desconocido');
     }
@@ -108,6 +121,10 @@ export default function Home() {
       setUserData(user);
       const saved = loadMessagesFromStorage();
       setMessages(saved ?? [welcomeMessage()]);
+      if (pendingQuery) {
+        setInput(pendingQuery);
+        setPendingQuery('');
+      }
     } catch {
       setError('Credenciales incorrectas.');
     }
@@ -449,14 +466,64 @@ export default function Home() {
   }
 
   // ================= VISTA: LANDING PAGE =================
+
+  const handleHeroSearch = (query: string) => {
+    setPendingQuery(query);
+    setIsLogin(false);
+    document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const testimonials = [
+    { quote: 'Esto es literalmente lo que necesitaba. ChatGPT me bloqueaba todo.', name: 'Juan', sport: 'Powerlifting', desc: '8 años de experiencia', color: 'from-lime-400 to-emerald-500' },
+    { quote: 'Mi endocrino no entendía SHBG. La app me explicó todo en 2 minutos.', name: 'Miguel', sport: 'Bodybuilding', desc: 'Preparador físico', color: 'from-sky-400 to-blue-500' },
+    { quote: 'La diferencia entre foros y esto es como noche y día.', name: 'Carlos', sport: 'Investigación', desc: 'Bioquímico deportivo', color: 'from-purple-400 to-fuchsia-500' },
+  ];
+
+  const stats = [
+    { value: '+200', label: 'Compuestos' },
+    { value: '+1,500', label: 'Estudios' },
+    { value: '24/7', label: 'Disponible' },
+    { value: '2023-2026', label: 'Datos actualizados' },
+  ];
+
   return (
     <div className="bg-[#09090b] text-zinc-200 min-h-screen">
-      <Hero
-        onLogin={() => setIsLogin(true)}
-        onRegister={() => setIsLogin(false)}
-      />
+      {/* Sticky Header */}
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-zinc-950/80 backdrop-blur-xl border-b border-white/[0.06] translate-y-0' : '-translate-y-full'}`}>
+        <div className="max-w-5xl mx-auto flex items-center justify-between px-6 h-14">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}>
+              <svg className="w-3.5 h-3.5 text-black" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
+              </svg>
+            </div>
+            <span className="text-sm font-semibold text-white tracking-tight">Off-Label <span className="text-lime-400">Data</span></span>
+          </div>
+          <button
+            onClick={() => { setIsLogin(false); document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' }); }}
+            className="px-5 py-2 text-sm font-semibold rounded-full bg-white text-black transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.35)]"
+          >
+            Empezar ahora
+          </button>
+        </div>
+      </header>
+
+      <Hero onSearch={handleHeroSearch} />
+
+      {/* Stats Bar */}
+      <section className="py-12 px-6 border-y border-white/[0.06]">
+        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-lime-400">{s.value}</p>
+              <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <BentoFeatures />
-      <Pricing onRegister={() => setIsLogin(false)} />
+      <Pricing onRegister={() => { setIsLogin(false); document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' }); }} />
 
       {/* Testimonials */}
       <section className="py-24 px-6">
@@ -465,16 +532,17 @@ export default function Home() {
             Lo que dicen usuarios reales
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { quote: 'Esto es literalmente lo que necesitaba. ChatGPT me bloqueaba todo.', name: 'Juan', desc: 'Atleta competitivo' },
-              { quote: 'Mi endocrino no entendía SHBG. La app me explicó todo en 2 minutos.', name: 'Miguel', desc: '2 años experiencia' },
-              { quote: 'La diferencia entre foros y esto es como noche y día.', name: 'Carlos', desc: 'Investigador' },
-            ].map((t) => (
+            {testimonials.map((t) => (
               <div key={t.name} className="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] hover:bg-white/[0.07] transition-all duration-300">
                 <p className="text-sm mb-5 leading-relaxed text-zinc-400">&ldquo;{t.quote}&rdquo;</p>
-                <div className="border-t border-white/[0.06] pt-4">
-                  <p className="text-sm font-semibold text-zinc-100">{t.name}</p>
-                  <p className="text-xs text-zinc-600 font-mono">{t.desc}</p>
+                <div className="border-t border-white/[0.06] pt-4 flex items-center gap-3">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-gradient-to-br ${t.color}`}>
+                    <span className="text-xs font-bold text-black">{t.name.charAt(0)}</span>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-zinc-100">{t.name}</p>
+                    <p className="text-[11px] text-zinc-500 font-mono">{t.sport} · {t.desc}</p>
+                  </div>
                 </div>
               </div>
             ))}
