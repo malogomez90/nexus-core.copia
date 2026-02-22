@@ -2,7 +2,7 @@
 
 import { useState, FormEvent, useEffect } from 'react';
 import MessageContent from './MessageContent';
-import { login, register, logout, getCurrentUser, searchStream, User, Source, ResultItem } from './utils/api';
+import { login, register, logout, getCurrentUser, searchStream, createCheckoutSession, createPortalSession, User, Source, ResultItem } from './utils/api';
 import Hero from '@/components/landing/Hero';
 import BentoFeatures from '@/components/landing/BentoFeatures';
 import Pricing from '@/components/landing/Pricing';
@@ -32,7 +32,14 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-  useEffect(() => { loadUserSession(); }, []);
+  useEffect(() => {
+    loadUserSession();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('payment') === 'success') {
+      setError('');
+      window.history.replaceState({}, '', '/');
+    }
+  }, []);
 
   useEffect(() => {
     if (userData && messages.length > 0) {
@@ -263,7 +270,34 @@ export default function Home() {
 
                 <div className="flex-1" />
 
-                <div className="border-t border-white/[0.06] pt-3">
+                <div className="border-t border-white/[0.06] pt-3 space-y-1">
+                  {userData.subscription_tier === 'pro' ? (
+                    <button
+                      onClick={async () => {
+                        try {
+                          const url = await createPortalSession();
+                          window.location.href = url;
+                        } catch { /* silently fail */ }
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.04] transition-all duration-200"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="1" y="4" width="22" height="16" rx="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
+                      Gestionar suscripción
+                    </button>
+                  ) : (
+                    <button
+                      onClick={async () => {
+                        try {
+                          const url = await createCheckoutSession();
+                          window.location.href = url;
+                        } catch { /* silently fail */ }
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-lime-400 hover:text-lime-300 hover:bg-lime-400/[0.06] transition-all duration-200"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10" /></svg>
+                      Upgrade a Pro
+                    </button>
+                  )}
                   <button onClick={handleLogout} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-zinc-600 hover:text-red-400 hover:bg-red-400/[0.06] transition-all duration-200">
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                       <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" /><polyline points="16,17 21,12 16,7" /><line x1="21" y1="12" x2="9" y2="12" />

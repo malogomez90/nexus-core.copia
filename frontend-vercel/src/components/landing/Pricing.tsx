@@ -1,15 +1,27 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { createCheckoutSession } from '@/app/utils/api';
 
 interface PricingProps {
   onRegister: () => void;
 }
 
 export default function Pricing({ onRegister }: PricingProps) {
-  const scrollToAuth = () => {
-    onRegister();
-    document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' });
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+
+  const handleSubscribe = async () => {
+    setCheckoutLoading(true);
+    try {
+      const url = await createCheckoutSession();
+      window.location.href = url;
+    } catch {
+      onRegister();
+      document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' });
+    } finally {
+      setCheckoutLoading(false);
+    }
   };
 
   const features = [
@@ -80,11 +92,12 @@ export default function Pricing({ onRegister }: PricingProps) {
           </div>
 
           <button
-            onClick={scrollToAuth}
-            className="w-full py-4 text-base font-semibold rounded-xl bg-white text-black transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_-8px_rgba(255,255,255,0.4)] active:scale-[0.99]"
+            onClick={handleSubscribe}
+            disabled={checkoutLoading}
+            className="w-full py-4 text-base font-semibold rounded-xl bg-white text-black transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_-8px_rgba(255,255,255,0.4)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ boxShadow: '0 0 40px -10px rgba(255,255,255,0.3)' }}
           >
-            Empezar ahora
+            {checkoutLoading ? 'Redirigiendo...' : 'Empezar ahora'}
           </button>
         </motion.div>
       </div>

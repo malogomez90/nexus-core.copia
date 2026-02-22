@@ -1,7 +1,7 @@
 import os
 import json
 import traceback # Added for emergency log
-from fastapi import FastAPI, HTTPException, Depends, status
+from fastapi import FastAPI, HTTPException, Depends, Request, status
 from fastapi.responses import StreamingResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,6 +14,7 @@ from auth_utils import verify_password, get_password_hash, create_access_token, 
 from search_service import search_service
 from expert_query import generate_answer, generate_answer_stream, AnthropicAPIError, UnknownAnthropicCallError
 from rate_limit import check_rate_limit
+from stripe_payments import create_checkout_session, create_portal_session, handle_webhook
  
 # 1. Cargar secretos (Cargado en mcp/auth_utils.py para asegurar su disponibilidad en SECRET_KEY)
 
@@ -227,3 +228,21 @@ async def search_knowledge_stream(request: QueryRequest, current_user: dict = De
             yield f"data: {json.dumps({'type': 'error', 'content': 'Error en el motor de IA o búsqueda. Inténtalo de nuevo.'})}\n\n"
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
+
+# ================= STRIPE PAYMENTS =================
+
+@app.post("/create-checkout-session")
+def checkout(current_user: dict = Depends(get_current_user)):
+    url = create_checkout_session(current_user)
+    return {"url": url}
+
+@app.post("/create-portal-session")
+def portal(current_user: dict = Depends(get_current_user)):
+    url = create_portal_session(current_user)
+    return {"url": url}
+
+@app.post("/stripe-webhook")
+async def stripe_webhook(request: Request):
+    payload = await request.body()
+    sig = request.headers.get("stripe-signature", "")
+    return handle_webhook(payload, sig)

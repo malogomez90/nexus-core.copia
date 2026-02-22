@@ -22,6 +22,7 @@ export interface User {
   username: string;
   email: string;
   credits_remaining: number;
+  subscription_tier?: string;
 }
 
 /**
@@ -191,4 +192,26 @@ export async function searchStream(
   } catch (error) {
     onError(error instanceof Error ? error.message : 'Streaming error');
   }
+}
+
+// --- Stripe ---
+
+export async function createCheckoutSession(): Promise<string> {
+  const response = await fetch('/api/stripe/checkout', { method: 'POST' });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({ error: 'Checkout failed' }));
+    throw new Error(err.error || 'Checkout failed');
+  }
+  const data = await response.json();
+  return data.url;
+}
+
+export async function createPortalSession(): Promise<string> {
+  const response = await fetch('/api/stripe/portal', { method: 'POST' });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({ error: 'Portal failed' }));
+    throw new Error(err.error || 'Portal failed');
+  }
+  const data = await response.json();
+  return data.url;
 }
