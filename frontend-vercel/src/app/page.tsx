@@ -20,7 +20,8 @@ type Message = {
   technical_data?: Record<string, unknown>;
 };
 
-const MESSAGES_STORAGE_KEY = 'chat_messages';
+const LEGACY_MESSAGES_STORAGE_KEY = 'chat_messages';
+const getMessagesStorageKey = (email: string) => `chat_messages:${email.toLowerCase()}`;
 
 export default function Home() {
   const [isLogin, setIsLogin] = useState(true);
@@ -48,7 +49,11 @@ export default function Home() {
 
   useEffect(() => {
     if (userData && messages.length > 0) {
-      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(messages));
+      try {
+        localStorage.setItem(getMessagesStorageKey(userData.email), JSON.stringify(messages));
+      } catch {
+        // Ignore storage quota / browser storage errors
+      }
     }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, userData]);
@@ -67,18 +72,23 @@ export default function Home() {
     timestamp: new Date(),
   });
 
-  const loadMessagesFromStorage = (): Message[] | null => {
+  const loadMessagesFromStorage = (email: string): Message[] | null => {
     try {
-      const saved = localStorage.getItem(MESSAGES_STORAGE_KEY);
+      const userKey = getMessagesStorageKey(email);
+      const saved = localStorage.getItem(userKey) ?? localStorage.getItem(LEGACY_MESSAGES_STORAGE_KEY);
       if (!saved) return null;
       const parsed = JSON.parse(saved);
       if (!Array.isArray(parsed)) return null;
+      if (!localStorage.getItem(userKey)) {
+        localStorage.setItem(userKey, saved);
+      }
       return parsed.map((m: Record<string, unknown>) => ({
         ...m,
         timestamp: new Date(m.timestamp as string),
       })) as Message[];
     } catch {
-      localStorage.removeItem(MESSAGES_STORAGE_KEY);
+      localStorage.removeItem(getMessagesStorageKey(email));
+      localStorage.removeItem(LEGACY_MESSAGES_STORAGE_KEY);
       return null;
     }
   };
@@ -87,7 +97,7 @@ export default function Home() {
     try {
       const user = await getCurrentUser();
       setUserData(user);
-      const saved = loadMessagesFromStorage();
+      const saved = loadMessagesFromStorage(user.email);
       setMessages(saved ?? [welcomeMessage()]);
     } catch {
       // No active session
@@ -102,7 +112,8 @@ export default function Home() {
       setError('¡Cuenta creada e iniciada sesión!');
       const user = await getCurrentUser();
       setUserData(user);
-      setMessages([welcomeMessage()]);
+      const saved = loadMessagesFromStorage(user.email);
+      setMessages(saved ?? [welcomeMessage()]);
       if (pendingQuery) {
         setInput(pendingQuery);
         setPendingQuery('');
@@ -119,7 +130,7 @@ export default function Home() {
       await login(email, password);
       const user = await getCurrentUser();
       setUserData(user);
-      const saved = loadMessagesFromStorage();
+      const saved = loadMessagesFromStorage(user.email);
       setMessages(saved ?? [welcomeMessage()]);
       if (pendingQuery) {
         setInput(pendingQuery);
@@ -132,11 +143,14 @@ export default function Home() {
 
   const handleLogout = async () => {
     try { await logout(); } catch { /* ignore */ }
+    if (userData?.email) {
+      localStorage.removeItem(getMessagesStorageKey(userData.email));
+    }
+    localStorage.removeItem(LEGACY_MESSAGES_STORAGE_KEY);
     setUserData(null);
     setMessages([]);
     setInput('');
     setError('');
-    localStorage.removeItem(MESSAGES_STORAGE_KEY);
     setIsLogin(true);
   };
 
@@ -208,8 +222,11 @@ export default function Home() {
             setMessages(prev => prev.filter(m => m.id !== assistantId));
           } else if (errorMsg.includes('401') || errorMsg.toLowerCase().includes('unauthorized')) {
             setError("Sesión caducada. Por favor, vuelve a iniciar sesión.");
+            if (userData?.email) {
+              localStorage.removeItem(getMessagesStorageKey(userData.email));
+            }
+            localStorage.removeItem(LEGACY_MESSAGES_STORAGE_KEY);
             setUserData(null);
-            localStorage.removeItem(MESSAGES_STORAGE_KEY);
           } else {
             setMessages(prev => prev.map(m =>
               m.id === assistantId
@@ -232,7 +249,10 @@ export default function Home() {
 
   const handleNewChat = () => {
     setMessages([welcomeMessage()]);
-    localStorage.removeItem(MESSAGES_STORAGE_KEY);
+    if (userData?.email) {
+      localStorage.removeItem(getMessagesStorageKey(userData.email));
+    }
+    localStorage.removeItem(LEGACY_MESSAGES_STORAGE_KEY);
   };
 
   // ================= VISTA: PANEL DE USUARIO (CHAT) =================
