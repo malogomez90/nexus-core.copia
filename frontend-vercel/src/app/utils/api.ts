@@ -4,12 +4,24 @@ export interface Source {
   content?: string;
 }
 
-export type ResultItem = [string, string, string, unknown];
+export type ResultItem =
+  | [string, string, string, unknown]
+  | {
+      source?: string;
+      section?: string;
+      content?: string;
+      [key: string]: unknown;
+    };
 
 export interface StreamMetadata {
   results?: ResultItem[];
   credits_remaining: number;
   technical_data?: Record<string, unknown>;
+}
+
+export interface ChatHistoryMessage {
+  role: 'user' | 'assistant';
+  content: string;
 }
 
 export interface User {
@@ -78,6 +90,7 @@ function handleSSEData(
 
 export async function searchStream(
   query: string,
+  chatHistory: ChatHistoryMessage[],
   onTextChunk: (chunk: string) => void,
   onMetadata: (metadata: StreamMetadata) => void,
   onError: (error: string) => void
@@ -86,7 +99,7 @@ export async function searchStream(
     const response = await fetch('/api/search-stream', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, chat_history: chatHistory }),
     });
 
     if (!response.ok || !response.body) {

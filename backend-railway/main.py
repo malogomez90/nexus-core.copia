@@ -4,7 +4,8 @@ from fastapi import FastAPI, HTTPException, Depends, Request, status
 from fastapi.responses import StreamingResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, field_validator, Field
+from typing import List, Literal
 from psycopg2.extras import RealDictCursor
 
 from db import get_conn
@@ -54,8 +55,24 @@ class UserRegister(BaseModel):
             raise ValueError('El nombre es demasiado largo')
         return v
 
+class ChatHistoryMessage(BaseModel):
+    role: Literal['user', 'assistant']
+    content: str
+
+    @field_validator('content')
+    @classmethod
+    def content_valid(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError('El contenido del historial no puede estar vacío')
+        if len(v) > 4000:
+            raise ValueError('El contenido del historial es demasiado largo (máx. 4000 caracteres)')
+        return v
+
+
 class QueryRequest(BaseModel):
     query: str
+    chat_history: List[ChatHistoryMessage] = Field(default_factory=list)
 
     @field_validator('query')
     @classmethod
@@ -152,7 +169,8 @@ async def search_knowledge(request: QueryRequest, current_user: dict = Depends(g
     answer = ""
     try:
         results = await search_service.hybrid_search(request.query)
-        answer = generate_answer(request.query, results)
+        chat_history = [{"role": msg.role, "content": msg.content} for msg in request.chat_history]
+        answer = generate_answer(request.query, results, chat_history=chat_history)
     except (AnthropicAPIError, UnknownAnthropicCallError) as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Error de conexión con la IA.")
     except Exception:
@@ -195,7 +213,8 @@ async def search_knowledge_stream(request: QueryRequest, current_user: dict = De
     async def event_generator():
         try:
             results = await search_service.hybrid_search(request.query)
-            for text_chunk in generate_answer_stream(request.query, results):
+            chat_history = [{"role": msg.role, "content": msg.content} for msg in request.chat_history]
+            for text_chunk in generate_answer_stream(request.query, results, chat_history=chat_history):
                 yield f"data: {json.dumps({'type': 'text', 'content': text_chunk})}\n\n"
             yield f"data: {json.dumps({'type': 'metadata', 'results': results, 'credits_remaining': new_credits})}\n\n"
             yield f"data: {json.dumps({'type': 'done'})}\n\n"

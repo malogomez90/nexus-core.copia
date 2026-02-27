@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { query } = body;
+    const { query, chat_history } = body;
 
     if (!query) {
       return new Response(
@@ -41,7 +41,10 @@ export async function POST(request: NextRequest) {
         'Authorization': `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({
+        query,
+        chat_history: Array.isArray(chat_history) ? chat_history : [],
+      }),
     });
 
     if (!response.ok) {

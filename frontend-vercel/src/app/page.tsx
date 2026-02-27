@@ -3,7 +3,7 @@
 import { useState, useRef, FormEvent, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import MessageContent from './MessageContent';
-import { login, register, logout, getCurrentUser, searchStream, createCheckoutSession, createPortalSession, User, Source, StreamMetadata } from './utils/api';
+import { login, register, logout, getCurrentUser, searchStream, createCheckoutSession, createPortalSession, User, Source, StreamMetadata, ChatHistoryMessage } from './utils/api';
 
 const Hero = dynamic(() => import('@/components/landing/Hero'));
 const BentoFeatures = dynamic(() => import('@/components/landing/BentoFeatures'));
@@ -145,6 +145,10 @@ export default function Home() {
     if (!input.trim() || loading) return;
 
     const userMessage: Message = { id: Date.now().toString(), role: 'user', content: input, timestamp: new Date() };
+    const chatHistory: ChatHistoryMessage[] = messages
+      .filter((m) => m.id !== 'welcome' && m.content.trim().length > 0)
+      .map((m) => ({ role: m.role, content: m.content }));
+
     const assistantId = `ai-${Date.now() + 1}`;
     setMessages(prev => [...prev, userMessage, {
       id: assistantId, role: 'assistant', content: '', timestamp: new Date(),
@@ -156,17 +160,37 @@ export default function Home() {
     try {
       await searchStream(
         userInput,
-        (chunk) => {
+        chatHistory,
+        (chunk: string) => {
           setMessages(prev => prev.map(m =>
             m.id === assistantId ? { ...m, content: m.content + chunk } : m
           ));
         },
         (metadata: StreamMetadata) => {
-          const sources: Source[] | undefined = metadata.results?.map((r) => ({
-            title: r[0],
-            pages: r[1],
-            content: r[2] as string,
-          }));
+          const normalizedSources = metadata.results
+            ?.reduce<Source[]>((acc, r) => {
+              if (Array.isArray(r)) {
+                const title = typeof r[0] === 'string' ? r[0].trim() : '';
+                if (!title) return acc;
+
+                const pages = typeof r[1] === 'string' ? r[1].trim() : '';
+                const content = typeof r[2] === 'string' ? r[2] : undefined;
+                acc.push({ title, pages: pages || 'N/A', content });
+                return acc;
+              }
+
+              const title = typeof r?.source === 'string' ? r.source.trim() : '';
+              if (!title) return acc;
+
+              const pages = typeof r?.section === 'string' ? r.section.trim() : '';
+              const content = typeof r?.content === 'string' ? r.content : undefined;
+              acc.push({ title, pages: pages || 'N/A', content });
+              return acc;
+            }, []);
+
+          const sources = normalizedSources && normalizedSources.length > 0
+            ? normalizedSources
+            : undefined;
           setMessages(prev => prev.map(m =>
             m.id === assistantId
               ? { ...m, sources, technical_data: metadata.technical_data }

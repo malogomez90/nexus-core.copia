@@ -10,6 +10,8 @@ interface MessageContentProps {
 }
 
 const MessageContent: React.FC<MessageContentProps> = ({ content, sources, technicalData }) => {
+  const SHOW_SOURCES = false;
+
   return (
     <div className="prose prose-invert max-w-none text-[14px] leading-[1.75] text-[#c9d1d9]" aria-label="AI response content">
       <ReactMarkdown
@@ -70,7 +72,7 @@ const MessageContent: React.FC<MessageContentProps> = ({ content, sources, techn
       
       <TechnicalDataCard technicalData={technicalData} />
       
-      {sources && sources.length > 0 && (
+      {SHOW_SOURCES && sources && sources.length > 0 && (
         <div className="mt-4 pt-3 border-t border-white/[0.06] transition-all duration-300">
           <div className="text-[11px] text-[#484f58] mb-2 uppercase tracking-wide font-medium">Fuentes consultadas</div>
           <div className="flex flex-wrap gap-2">

@@ -211,14 +211,18 @@ def generate_answer_stream(
         print(f"ERROR Desconocido en Anthropic Call: {e}")
         raise UnknownAnthropicCallError(detail="Error inesperado al generar la respuesta.")
 
-def generate_answer(user_query: str, results: List[Dict[str, Any]]) -> str:
+def generate_answer(
+    user_query: str,
+    results: List[Dict[str, Any]],
+    chat_history: Optional[List[Dict[str, str]]] = None
+) -> str:
     """
     Agente de Exposición (Síncrono): Sintetiza la respuesta de la IA
     basada en los resultados del buscador híbrido.
     """
     # Collect the streaming response into a single string
     response_parts = []
-    for text in generate_answer_stream(user_query, results):
+    for text in generate_answer_stream(user_query, results, chat_history=chat_history):
         response_parts.append(text)
 
     final_answer = "".join(response_parts)
