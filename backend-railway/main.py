@@ -6,7 +6,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, field_validator, Field
 from typing import List, Literal
-from psycopg2.extras import RealDictCursor
+from psycopg2.extras import RealDictCursor, Json
 
 from db import get_conn
 from auth_utils import verify_password, get_password_hash, create_access_token, get_current_user
@@ -85,11 +85,81 @@ class QueryRequest(BaseModel):
         return v
 
 
+class ChatHistoryResponse(BaseModel):
+    chat_history: List[ChatHistoryMessage]
+
+
+def _save_chat_history(user_id: str, chat_history: List[dict]):
+    conn = get_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            INSERT INTO user_chat_history (user_id, messages)
+            VALUES (%s, %s)
+            ON CONFLICT (user_id)
+            DO UPDATE SET messages = EXCLUDED.messages, updated_at = NOW()
+            """,
+            (user_id, Json(chat_history)),
+        )
+    finally:
+        conn.close()
+
+
+def _load_chat_history(user_id: str) -> List[dict]:
+    conn = get_conn()
+    try:
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+        cur.execute("SELECT messages FROM user_chat_history WHERE user_id = %s", (user_id,))
+        row = cur.fetchone()
+        return row["messages"] if row and isinstance(row.get("messages"), list) else []
+    finally:
+        conn.close()
+
+
+def _clear_chat_history(user_id: str):
+    conn = get_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute("DELETE FROM user_chat_history WHERE user_id = %s", (user_id,))
+    finally:
+        conn.close()
+
+
+@app.on_event("startup")
+def ensure_user_chat_history_table():
+    conn = get_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS user_chat_history (
+                user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+                messages JSONB NOT NULL DEFAULT '[]'::jsonb,
+                updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+    finally:
+        conn.close()
+
+
 # ================= ENDPOINTS =================
 
 @app.get("/")
 def home():
     return {"status": "online", "system": "Culturismo Coach API"}
+
+
+@app.get("/chat/history", response_model=ChatHistoryResponse)
+def get_chat_history(current_user: dict = Depends(get_current_user)):
+    return {"chat_history": _load_chat_history(current_user['id'])}
+
+
+@app.delete("/chat/history")
+def delete_chat_history(current_user: dict = Depends(get_current_user)):
+    _clear_chat_history(current_user['id'])
+    return {"ok": True}
 
 @app.post("/register", status_code=201)
 def register(user: UserRegister):
@@ -171,6 +241,13 @@ async def search_knowledge(request: QueryRequest, current_user: dict = Depends(g
         results = await search_service.hybrid_search(request.query)
         chat_history = [{"role": msg.role, "content": msg.content} for msg in request.chat_history]
         answer = generate_answer(request.query, results, chat_history=chat_history)
+        _save_chat_history(
+            current_user['id'],
+            chat_history + [
+                {"role": "user", "content": request.query},
+                {"role": "assistant", "content": answer},
+            ]
+        )
     except (AnthropicAPIError, UnknownAnthropicCallError) as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Error de conexión con la IA.")
     except Exception:
@@ -214,8 +291,17 @@ async def search_knowledge_stream(request: QueryRequest, current_user: dict = De
         try:
             results = await search_service.hybrid_search(request.query)
             chat_history = [{"role": msg.role, "content": msg.content} for msg in request.chat_history]
+            assistant_response = ""
             for text_chunk in generate_answer_stream(request.query, results, chat_history=chat_history):
+                assistant_response += text_chunk
                 yield f"data: {json.dumps({'type': 'text', 'content': text_chunk})}\n\n"
+            _save_chat_history(
+                current_user['id'],
+                chat_history + [
+                    {"role": "user", "content": request.query},
+                    {"role": "assistant", "content": assistant_response},
+                ]
+            )
             yield f"data: {json.dumps({'type': 'metadata', 'results': results, 'credits_remaining': new_credits})}\n\n"
             yield f"data: {json.dumps({'type': 'done'})}\n\n"
         except (AnthropicAPIError, UnknownAnthropicCallError):

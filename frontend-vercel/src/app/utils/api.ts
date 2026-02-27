@@ -24,6 +24,10 @@ export interface ChatHistoryMessage {
   content: string;
 }
 
+interface ChatHistoryResponse {
+  chat_history: ChatHistoryMessage[];
+}
+
 export interface User {
   username: string;
   email: string;
@@ -148,4 +152,22 @@ export async function createPortalSession(): Promise<string> {
   }
   const data = await response.json();
   return data.url;
+}
+
+export async function getChatHistory(): Promise<ChatHistoryMessage[]> {
+  const response = await fetch('/api/chat/history', { method: 'GET' });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ error: 'Failed to fetch chat history' }));
+    throw new Error(errorData.error || 'Failed to fetch chat history');
+  }
+  const data = (await response.json()) as ChatHistoryResponse;
+  return Array.isArray(data.chat_history) ? data.chat_history : [];
+}
+
+export async function clearChatHistory(): Promise<void> {
+  const response = await fetch('/api/chat/history', { method: 'DELETE' });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ error: 'Failed to clear chat history' }));
+    throw new Error(errorData.error || 'Failed to clear chat history');
+  }
 }
