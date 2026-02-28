@@ -45,10 +45,6 @@ export default function Footer({ onLogin, onRegister }: FooterProps) {
           </button>
         </div>
 
-        <p className="text-xs leading-relaxed mb-8 text-zinc-600 max-w-xl mx-auto">
-          ⚠️ IMPORTANTE: Información educativa basada en literatura científica. No sustituye consejo médico profesional. Siempre consulta con tu médico.
-        </p>
-
         <div className="border-t border-white/[0.05] pt-6">
           <p className="text-xs font-mono text-zinc-700 tracking-widest">© 2026 OFF-LABEL DATA — TODOS LOS DERECHOS RESERVADOS</p>
         </div>

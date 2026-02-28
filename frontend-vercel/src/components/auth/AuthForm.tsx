@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent } from 'react';
 
 interface AuthFormProps {
   isLogin: boolean;
@@ -23,8 +23,6 @@ export default function AuthForm({
   isLogin, username, referralCode, email, password, error,
   onUsernameChange, onReferralCodeChange, onEmailChange, onPasswordChange, onSubmit, onToggleMode,
 }: AuthFormProps) {
-  const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
-
   return (
     <section id="auth-section" className="py-24 px-6">
       <div className="max-w-md mx-auto">
@@ -86,22 +84,8 @@ export default function AuthForm({
               onChange={(e) => onPasswordChange(e.target.value)}
               required
             />
-            {!isLogin && (
-              <label className="flex items-start gap-3 mt-2 cursor-pointer select-none group">
-                <input
-                  type="checkbox"
-                  checked={disclaimerAccepted}
-                  onChange={(e) => setDisclaimerAccepted(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border border-white/20 bg-white/5 accent-lime-400 flex-shrink-0 cursor-pointer"
-                />
-                <span className="text-xs leading-relaxed text-zinc-500 group-hover:text-zinc-400 transition-colors">
-                  Entiendo que esta plataforma es solo para fines educativos de investigación y <span className="text-zinc-400">no es consejo médico</span>.
-                </span>
-              </label>
-            )}
             <button
               type="submit"
-              disabled={!isLogin && !disclaimerAccepted}
               className="w-full py-3.5 text-sm font-semibold rounded-xl bg-white text-black transition-all duration-200 mt-1 hover:scale-[1.02] hover:shadow-[0_0_40px_-8px_rgba(255,255,255,0.4)] active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
               style={{ boxShadow: '0 0 40px -10px rgba(255,255,255,0.3)' }}
             >

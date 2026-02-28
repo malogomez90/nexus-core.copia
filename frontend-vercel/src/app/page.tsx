@@ -473,7 +473,6 @@ export default function Home() {
                   {userData.credits_remaining <= 0 && (
                     <p className="text-center text-red-400/70 text-[12px] mt-2.5">Sin créditos disponibles. Contacta al administrador.</p>
                   )}
-                  <p className="text-center text-[11px] text-zinc-700 mt-2">Off-Label Data — Información educativa, no consejo médico. Verifica siempre con un profesional.</p>
                 </form>
               </div>
             </div>
