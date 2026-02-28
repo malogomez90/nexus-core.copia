@@ -8,12 +8,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     }
 
+    const body = await request.json().catch(() => ({}));
+    const plan = body?.plan === 'annual' ? 'annual' : 'monthly';
+
     const response = await fetch(`${config.backendUrl}/create-checkout-session`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
+      body: JSON.stringify({ plan }),
     });
 
     if (!response.ok) {

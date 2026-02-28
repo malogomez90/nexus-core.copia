@@ -4,7 +4,7 @@ import { config } from '@/config/env';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { username, password, email, full_name } = body;
+    const { username, password, email, full_name, referral_code } = body;
 
     if (!username || !password || !email) {
       return NextResponse.json(
@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
         email,
         password,
         full_name: full_name || username,
+        referral_code: referral_code || null,
       }),
     });
 

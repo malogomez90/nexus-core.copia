@@ -47,11 +47,11 @@ export async function login(email: string, password: string): Promise<void> {
   }
 }
 
-export async function register(username: string, email: string, password: string): Promise<void> {
+export async function register(username: string, email: string, password: string, referralCode?: string): Promise<void> {
   const response = await fetch('/api/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, email, password }),
+    body: JSON.stringify({ username, email, password, referral_code: referralCode || null }),
   });
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({ error: 'Error al registrar usuario' }));
@@ -134,8 +134,12 @@ export async function searchStream(
   }
 }
 
-export async function createCheckoutSession(): Promise<string> {
-  const response = await fetch('/api/stripe/checkout', { method: 'POST' });
+export async function createCheckoutSession(plan: 'monthly' | 'annual' = 'monthly'): Promise<string> {
+  const response = await fetch('/api/stripe/checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ plan }),
+  });
   if (!response.ok) {
     const err = await response.json().catch(() => ({ error: 'Checkout failed' }));
     throw new Error(err.error || 'Checkout failed');

@@ -88,10 +88,26 @@ def setup_full_database():
                 email VARCHAR(255) UNIQUE NOT NULL,
                 password_hash VARCHAR(255) NOT NULL,
                 full_name VARCHAR(100),
-                credits INTEGER DEFAULT 3,
+                credits INTEGER DEFAULT 0,
                 subscription_tier VARCHAR(50) DEFAULT 'free',
+                stripe_customer_id VARCHAR(255),
+                referral_code VARCHAR(32),
+                referred_by_user_id UUID REFERENCES users(id),
+                referral_balance_cents INTEGER DEFAULT 0,
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
+        """)
+
+        cur.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_users_stripe_customer_id
+            ON users (stripe_customer_id)
+            WHERE stripe_customer_id IS NOT NULL;
+        """)
+
+        cur.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_users_referral_code
+            ON users (referral_code)
+            WHERE referral_code IS NOT NULL;
         """)
 
         cur.execute("""
@@ -100,6 +116,21 @@ def setup_full_database():
                 user_id UUID REFERENCES users(id),
                 query_text TEXT,
                 credits_cost INTEGER DEFAULT 1,
+                created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+            );
+        """)
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS referral_commissions (
+                id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                referrer_user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                referee_user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                stripe_invoice_id VARCHAR(255) UNIQUE NOT NULL,
+                amount_paid_cents INTEGER NOT NULL,
+                commission_rate NUMERIC(5,4) NOT NULL,
+                commission_cents INTEGER NOT NULL,
+                currency VARCHAR(12) DEFAULT 'eur',
+                status VARCHAR(20) DEFAULT 'earned',
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
         """)

@@ -14,7 +14,8 @@ export default function Pricing({ onRegister }: PricingProps) {
   const handleSubscribe = async (plan: string) => {
     setCheckoutLoading(plan);
     try {
-      const url = await createCheckoutSession();
+      const selectedPlan = plan === 'annual' ? 'annual' : 'monthly';
+      const url = await createCheckoutSession(selectedPlan);
       window.location.href = url;
     } catch {
       onRegister();
@@ -76,6 +77,7 @@ export default function Pricing({ onRegister }: PricingProps) {
                 29€<span className="text-xl font-normal text-zinc-500">/mes</span>
               </p>
               <p className="text-sm mt-2 text-zinc-600 font-mono">Sin compromisos</p>
+              <p className="text-xs mt-1 text-lime-400/90 font-mono">7 días de prueba gratis · 300 mensajes/mes</p>
             </div>
 
             <div className="space-y-3 text-left mb-8">
@@ -119,6 +121,7 @@ export default function Pricing({ onRegister }: PricingProps) {
                 20€<span className="text-xl font-normal text-zinc-500">/mes</span>
               </p>
               <p className="text-sm mt-2 text-zinc-600 font-mono">240€ facturados anualmente</p>
+              <p className="text-xs mt-1 text-lime-400/90 font-mono">7 días de prueba gratis · 400 mensajes/mes</p>
             </div>
 
             <div className="space-y-3 text-left mb-8">

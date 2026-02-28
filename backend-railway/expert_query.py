@@ -27,6 +27,10 @@ MAX_OUTPUT_TOKENS = 900
 MAX_OUTPUT_CHARS = 4200
 CONTINUATION_NOTE = "\n\nSi quieres, te amplío por partes en el siguiente mensaje."
 
+# Costes aproximados por millón de tokens (configurables por entorno)
+INPUT_COST_PER_MILLION = float(os.getenv("ANTHROPIC_INPUT_COST_PER_MILLION", "3.0"))
+OUTPUT_COST_PER_MILLION = float(os.getenv("ANTHROPIC_OUTPUT_COST_PER_MILLION", "15.0"))
+
 def count_tokens(text: str) -> int:
     """
     Count the number of tokens in a given text using tiktoken.
@@ -136,6 +140,35 @@ INSTRUCCIÓN:
 - Máxima densidad informativa con mínima longitud.
 - No añadas citas, links ni listado de fuentes en el cuerpo del texto.
 - Si no hay suficiente contexto para una recomendación precisa, indica límite y pide 1-2 datos concretos."""
+
+
+def build_usage_metrics(
+    user_query: str,
+    results: List[Dict[str, Any]],
+    assistant_response: str,
+    chat_history: Optional[List[Dict[str, str]]] = None,
+) -> Dict[str, Any]:
+    """Calcula métricas estimadas de tokens y coste para observabilidad de consumo."""
+    formatted_context = _build_context(results)
+    system_prompt = _build_system_prompt()
+    prompt = _build_user_prompt(user_query, formatted_context)
+
+    prompt_tokens = count_tokens(system_prompt) + count_tokens(prompt) + _count_history_tokens(chat_history)
+    completion_tokens = count_tokens(assistant_response)
+    total_tokens = prompt_tokens + completion_tokens
+
+    estimated_cost_usd = (
+        (prompt_tokens / 1_000_000) * INPUT_COST_PER_MILLION
+        + (completion_tokens / 1_000_000) * OUTPUT_COST_PER_MILLION
+    )
+
+    return {
+        "model": MODELO,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": total_tokens,
+        "estimated_cost_usd": round(estimated_cost_usd, 6),
+    }
 
 
 def generate_answer_stream(

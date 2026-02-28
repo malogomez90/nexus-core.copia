@@ -23,6 +23,7 @@ type Message = {
 export default function Home() {
   const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
+  const [referralCode, setReferralCode] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -88,7 +89,7 @@ export default function Home() {
     e.preventDefault();
     setError('');
     try {
-      await register(username, email, password);
+      await register(username, email, password, referralCode);
       setError('¡Cuenta creada e iniciada sesión!');
       const user = await getCurrentUser();
       setUserData(user);
@@ -570,10 +571,12 @@ export default function Home() {
       <AuthForm
         isLogin={isLogin}
         username={username}
+        referralCode={referralCode}
         email={email}
         password={password}
         error={error}
         onUsernameChange={setUsername}
+        onReferralCodeChange={setReferralCode}
         onEmailChange={setEmail}
         onPasswordChange={setPassword}
         onSubmit={isLogin ? handleLogin : handleRegister}

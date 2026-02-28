@@ -45,6 +45,26 @@ uvicorn main:app --host 0.0.0.0 --port 8080
 - `ANTHROPIC_API_KEY`
 - `SECRET_KEY`, `ACCESS_TOKEN_EXPIRE_MINUTES`
 - `BRAVE_API_KEY`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `STRIPE_PRICE_ID_MONTHLY`
+- `STRIPE_PRICE_ID_ANNUAL`
+- `FRONTEND_URL`
+
+Opcionales recomendadas para control de consumo:
+- `STRIPE_TRIAL_DAYS` (default `7`)
+- `TRIAL_CREDITS` (default `40`)
+- `MONTHLY_CREDITS` (default `300`)
+- `ANNUAL_MONTHLY_EQUIVALENT_CREDITS` (default `400`)
+- `ANTHROPIC_INPUT_COST_PER_MILLION` (default `3.0`)
+- `ANTHROPIC_OUTPUT_COST_PER_MILLION` (default `15.0`)
+- `REFERRAL_COMMISSION_RATE` (default `0.25` = 25% recurrente)
+
+### Referidos recurrentes
+- Cada usuario tiene un `referral_code` único.
+- En registro se puede indicar `referral_code` para quedar vinculado al referidor.
+- En cada `invoice.paid` de Stripe del referido, se registra comisión en `referral_commissions` y se incrementa `users.referral_balance_cents` del referidor.
+- Endpoint de consulta: `GET /referrals/me`.
 
 ---
 

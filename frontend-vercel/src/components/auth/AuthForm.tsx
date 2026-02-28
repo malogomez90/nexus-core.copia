@@ -5,10 +5,12 @@ import { FormEvent, useState } from 'react';
 interface AuthFormProps {
   isLogin: boolean;
   username: string;
+  referralCode: string;
   email: string;
   password: string;
   error: string;
   onUsernameChange: (v: string) => void;
+  onReferralCodeChange: (v: string) => void;
   onEmailChange: (v: string) => void;
   onPasswordChange: (v: string) => void;
   onSubmit: (e: FormEvent) => void;
@@ -18,8 +20,8 @@ interface AuthFormProps {
 const inputClass = 'w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-all duration-200 bg-white/5 border border-white/10 hover:border-white/[0.15] focus:border-lime-400/40 focus:bg-white/[0.07] text-zinc-100 placeholder-zinc-600 backdrop-blur-sm';
 
 export default function AuthForm({
-  isLogin, username, email, password, error,
-  onUsernameChange, onEmailChange, onPasswordChange, onSubmit, onToggleMode,
+  isLogin, username, referralCode, email, password, error,
+  onUsernameChange, onReferralCodeChange, onEmailChange, onPasswordChange, onSubmit, onToggleMode,
 }: AuthFormProps) {
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
 
@@ -37,7 +39,7 @@ export default function AuthForm({
             </h2>
             <p className="text-sm text-zinc-500">
               {isLogin ? 'La información que otros censuran, aquí.' : (
-                <>Regístrate y recibe <span className="text-lime-400 font-semibold">1 consulta gratis</span></>
+                <>Regístrate, activa trial de Stripe y opcionalmente aplica un código de referido.</>
               )}
             </p>
           </div>
@@ -57,6 +59,15 @@ export default function AuthForm({
                 value={username}
                 onChange={(e) => onUsernameChange(e.target.value)}
                 required
+              />
+            )}
+            {!isLogin && (
+              <input
+                type="text"
+                placeholder="Código de referido (opcional)"
+                className={inputClass}
+                value={referralCode}
+                onChange={(e) => onReferralCodeChange(e.target.value.toUpperCase())}
               />
             )}
             <input
