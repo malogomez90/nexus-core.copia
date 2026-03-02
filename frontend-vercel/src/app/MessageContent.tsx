@@ -35,12 +35,12 @@ const MessageContent: React.FC<MessageContentProps> = ({ content, sources, techn
           ul: ({...props}) => <ul className="list-none pl-0 mb-3 space-y-1.5" {...props} />,
           ol: ({...props}) => <ol className="list-decimal pl-5 mb-3 space-y-1.5 marker:text-[#484f58]" {...props} />,
           li: ({...props}) => (
-            <li className="leading-[1.7] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[10px] before:w-1.5 before:h-1.5 before:rounded-full before:bg-emerald-400/40" {...props} />
+            <li className="leading-[1.7] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[10px] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#79f2ec]/40" {...props} />
           ),
           strong: ({...props}) => <strong className="font-semibold text-white" {...props} />,
           em: ({...props}) => <em className="italic text-[#8b949e]" {...props} />,
           code: ({...props}) => (
-            <code className="bg-[#1f2937] text-emerald-300 px-1.5 py-0.5 rounded-md text-[13px] font-mono border border-white/[0.06]" {...props} />
+            <code className="bg-[#1f2937] text-[#79f2ec] px-1.5 py-0.5 rounded-md text-[13px] font-mono border border-white/[0.06]" {...props} />
           ),
           pre: ({...props}) => (
             <pre className="bg-[#0d1117] border border-white/[0.06] p-4 rounded-xl overflow-x-auto my-3 text-[13px]" {...props} />
@@ -59,10 +59,10 @@ const MessageContent: React.FC<MessageContentProps> = ({ content, sources, techn
             <td className="px-3 py-2 border-b border-white/[0.04] text-[#c9d1d9]" {...props} />
           ),
           blockquote: ({...props}) => (
-            <blockquote className="border-l-2 border-emerald-400/30 pl-4 my-3 text-[#8b949e] italic" {...props} />
+            <blockquote className="border-l-2 border-[#79f2ec]/30 pl-4 my-3 text-[#8b949e] italic" {...props} />
           ),
           a: ({...props}) => (
-            <a className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 decoration-emerald-400/30 hover:decoration-emerald-300/50 transition-colors" {...props} />
+            <a className="text-[#79f2ec] hover:text-[#79f2ec] underline underline-offset-2 decoration-[#79f2ec]/30 hover:decoration-[#a0f7f3]/50 transition-colors" {...props} />
           ),
           hr: () => <hr className="border-white/[0.06] my-4" />,
         }}

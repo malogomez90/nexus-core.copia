@@ -232,7 +232,7 @@ export default function Home() {
   // ================= VISTA: PANEL DE USUARIO (CHAT) =================
   if (userData) {
     return (
-      <div className="h-screen bg-[#09090b] text-zinc-300 flex overflow-hidden">
+      <div className="h-screen bg-[#0c1315] text-zinc-300 flex overflow-hidden">
         {/* SIDEBAR */}
         <aside className={`relative flex flex-col transition-all duration-300 ease-in-out ${sidebarOpen ? 'w-[272px]' : 'w-[56px]'}`}>
           <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-xl border-r border-white/[0.06]" />
@@ -243,17 +243,17 @@ export default function Home() {
             <div className="h-14 flex items-center px-3 border-b border-white/[0.06]">
               {sidebarOpen ? (
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                  <div className="w-8 h-8 rounded-[10px] flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}>
+                  <div className="w-8 h-8 rounded-[10px] flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.2)' }}>
                     <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
                     </svg>
                   </div>
                   <span className="text-[15px] font-semibold text-white tracking-tight">
-                    Off-Label <span className="text-lime-400">Data</span>
+                    Off-Label <span className="text-[#79f2ec]">Data</span>
                   </span>
                 </div>
               ) : (
-                <div className="w-8 h-8 rounded-[10px] flex items-center justify-center mx-auto bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}>
+                <div className="w-8 h-8 rounded-[10px] flex items-center justify-center mx-auto bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.2)' }}>
                   <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
                   </svg>
@@ -277,7 +277,7 @@ export default function Home() {
                 {/* User */}
                 <div className="mb-4">
                   <div className="flex items-center gap-3 px-2 py-2">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white/[0.03] bg-gradient-to-br from-lime-400/80 to-lime-600/80">
+                    <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white/[0.03] bg-gradient-to-br from-[#79f2ec]/80 to-[#1453c9]/80">
                       <span className="text-[13px] font-bold text-black">{userData.username.charAt(0).toUpperCase()}</span>
                     </div>
                     <div className="min-w-0 flex-1">
@@ -291,13 +291,13 @@ export default function Home() {
                 <div className="space-y-1 px-2 mb-4">
                   <div className="flex items-center justify-between py-1.5">
                     <span className="text-[12px] text-zinc-600">Créditos restantes</span>
-                    <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-lime-400' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>
+                    <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-[#79f2ec]' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>
                       {userData.credits_remaining}
                     </span>
                   </div>
                   <div className="h-1 rounded-full bg-white/[0.06] overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ${userData.credits_remaining > 10 ? 'bg-lime-400/70' : userData.credits_remaining > 0 ? 'bg-amber-400/70' : 'bg-red-400/70'}`}
+                      className={`h-full rounded-full transition-all duration-500 ${userData.credits_remaining > 10 ? 'bg-[#79f2ec]/70' : userData.credits_remaining > 0 ? 'bg-amber-400/70' : 'bg-red-400/70'}`}
                       style={{ width: `${Math.min(100, (userData.credits_remaining / 50) * 100)}%` }}
                     />
                   </div>
@@ -331,7 +331,7 @@ export default function Home() {
                           window.location.href = url;
                         } catch { /* silently fail */ }
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-lime-400 hover:text-lime-300 hover:bg-lime-400/[0.06] transition-all duration-200"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-[#79f2ec] hover:text-[#a0f7f3] hover:bg-[#79f2ec]/[0.06] transition-all duration-200"
                     >
                       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10" /></svg>
                       Upgrade a Pro
@@ -360,30 +360,30 @@ export default function Home() {
 
         {/* MAIN CHAT */}
         <main className="flex-1 flex flex-col min-w-0 relative">
-          <div className="absolute inset-0 bg-[#09090b] pointer-events-none" />
-          <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-[radial-gradient(ellipse,rgba(163,230,53,0.025),transparent_70%)] pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] bg-[radial-gradient(ellipse,rgba(163,230,53,0.015),transparent_70%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[#0c1315] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-[radial-gradient(ellipse,rgba(121,242,236,0.025),transparent_70%)] pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] bg-[radial-gradient(ellipse,rgba(121,242,236,0.015),transparent_70%)] pointer-events-none" />
 
           <div className="relative z-10 flex flex-col h-full">
             {/* Header */}
             <header className="h-14 flex items-center justify-between px-6 border-b border-white/[0.06] bg-zinc-950/70 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-lime-400/10 border border-lime-400/10">
-                    <svg className="w-3.5 h-3.5 text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#79f2ec]/10 border border-[#79f2ec]/10">
+                    <svg className="w-3.5 h-3.5 text-[#79f2ec]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
                     </svg>
                   </div>
                   <h2 className="text-[14px] font-semibold text-white">Off-Label Data</h2>
                 </div>
-                <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-lime-400/5 border border-lime-400/10">
-                  <div className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
-                  <span className="text-[11px] font-medium text-lime-400">Online</span>
+                <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#79f2ec]/5 border border-[#79f2ec]/10">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#79f2ec] animate-pulse" />
+                  <span className="text-[11px] font-medium text-[#79f2ec]">Online</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
                 <svg className="w-3.5 h-3.5 text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-lime-400' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>{userData.credits_remaining}</span>
+                <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-[#79f2ec]' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>{userData.credits_remaining}</span>
                 <span className="text-[11px] text-zinc-600">créditos</span>
               </div>
             </header>
@@ -404,7 +404,7 @@ export default function Home() {
                     <div className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                       <div className="flex-shrink-0 pt-0.5">
                         {message.role === 'assistant' ? (
-                          <div className="w-8 h-8 rounded-[10px] flex items-center justify-center bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.15)' }}>
+                          <div className="w-8 h-8 rounded-[10px] flex items-center justify-center bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.15)' }}>
                             <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
                             </svg>
@@ -420,16 +420,16 @@ export default function Home() {
                           <span className="text-[12px] font-medium text-zinc-500">{message.role === 'assistant' ? 'Off-Label Data' : userData.username}</span>
                         </div>
                         {message.role === 'user' ? (
-                          <div className="bg-lime-400/[0.07] border border-lime-400/[0.18] rounded-2xl rounded-tr-md px-4 py-3">
+                          <div className="bg-[#79f2ec]/[0.07] border border-[#79f2ec]/[0.18] rounded-2xl rounded-tr-md px-4 py-3">
                             <div className="whitespace-pre-wrap text-[14px] text-zinc-100 leading-relaxed">{message.content}</div>
                           </div>
                         ) : (
                           <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
                             {!message.content && loading ? (
                               <div className="flex items-center gap-1.5">
-                                <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" />
-                                <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
-                                <div className="w-2 h-2 rounded-full bg-lime-400/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
+                                <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" />
+                                <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
+                                <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
                               </div>
                             ) : (
                               <MessageContent content={message.content} sources={message.sources} technicalData={message.technical_data} />
@@ -462,8 +462,8 @@ export default function Home() {
                       type="submit"
                       aria-label="Enviar mensaje"
                       disabled={loading || !input.trim() || userData.credits_remaining <= 0}
-                      className="p-2 rounded-xl text-black bg-lime-400 transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed flex-shrink-0 hover:bg-lime-300"
-                      style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}
+                      className="p-2 rounded-xl text-black bg-[#79f2ec] transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed flex-shrink-0 hover:bg-[#a0f7f3]"
+                      style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.2)' }}
                     >
                       <svg className="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22,2 15,22 11,13 2,9" />
@@ -491,7 +491,7 @@ export default function Home() {
   };
 
   const testimonials = [
-    { quote: 'Esto es literalmente lo que necesitaba. ChatGPT me bloqueaba todo.', name: 'Juan', sport: 'Powerlifting', desc: '8 años de experiencia', color: 'from-lime-400 to-emerald-500' },
+    { quote: 'Esto es literalmente lo que necesitaba. ChatGPT me bloqueaba todo.', name: 'Juan', sport: 'Powerlifting', desc: '8 años de experiencia', color: 'from-[#79f2ec] to-[#1453c9]' },
     { quote: 'Mi endocrino no entendía SHBG. La app me explicó todo en 2 minutos.', name: 'Miguel', sport: 'Bodybuilding', desc: 'Preparador físico', color: 'from-sky-400 to-blue-500' },
     { quote: 'La diferencia entre foros y esto es como noche y día.', name: 'Carlos', sport: 'Investigación', desc: 'Bioquímico deportivo', color: 'from-purple-400 to-fuchsia-500' },
   ];
@@ -504,17 +504,17 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-[#09090b] text-zinc-200 min-h-screen">
+    <div className="bg-[#0c1315] text-zinc-200 min-h-screen">
       {/* Sticky Header */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-zinc-950/80 backdrop-blur-xl border-b border-white/[0.06] translate-y-0' : '-translate-y-full'}`}>
         <div className="max-w-5xl mx-auto flex items-center justify-between px-6 h-14">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-lime-400 to-lime-600" style={{ boxShadow: '0 4px 12px rgba(163,230,53,0.2)' }}>
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.2)' }}>
               <svg className="w-3.5 h-3.5 text-black" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
               </svg>
             </div>
-            <span className="text-sm font-semibold text-white tracking-tight">Off-Label <span className="text-lime-400">Data</span></span>
+            <span className="text-sm font-semibold text-white tracking-tight">Off-Label <span className="text-[#79f2ec]">Data</span></span>
           </div>
           <button
             onClick={() => { setIsLogin(false); document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' }); }}
@@ -532,7 +532,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {stats.map((s) => (
             <div key={s.label}>
-              <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-lime-400">{s.value}</p>
+              <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#79f2ec]">{s.value}</p>
               <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">{s.label}</p>
             </div>
           ))}

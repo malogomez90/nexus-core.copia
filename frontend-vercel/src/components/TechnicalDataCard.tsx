@@ -32,10 +32,10 @@ const TechnicalDataCard: React.FC<TechnicalDataCardProps> = ({ technicalData }) 
     <div className="mt-5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 overflow-hidden">
       {/* Header */}
       <div className="px-5 py-3.5 border-b border-white/[0.06] flex items-center gap-2.5">
-        <div className="w-6 h-6 rounded-lg flex items-center justify-center bg-lime-400/10 border border-lime-400/15 flex-shrink-0">
+        <div className="w-6 h-6 rounded-lg flex items-center justify-center bg-[#79f2ec]/10 border border-[#79f2ec]/15 flex-shrink-0">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-3.5 w-3.5 text-lime-400"
+            className="h-3.5 w-3.5 text-[#79f2ec]"
             viewBox="0 0 20 20"
             fill="currentColor"
           >
@@ -52,7 +52,7 @@ const TechnicalDataCard: React.FC<TechnicalDataCardProps> = ({ technicalData }) 
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-600">
               {displayKeys[key]}
             </span>
-            <span className={`text-sm font-semibold ${isMonoKey(key) ? 'font-mono text-lime-400' : 'text-zinc-100'}`}>
+            <span className={`text-sm font-semibold ${isMonoKey(key) ? 'font-mono text-[#79f2ec]' : 'text-zinc-100'}`}>
               {typeof value === 'object' ? JSON.stringify(value) : String(value)}
             </span>
           </div>

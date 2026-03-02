@@ -17,7 +17,7 @@ interface AuthFormProps {
   onToggleMode: () => void;
 }
 
-const inputClass = 'w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-all duration-200 bg-white/5 border border-white/10 hover:border-white/[0.15] focus:border-lime-400/40 focus:bg-white/[0.07] text-zinc-100 placeholder-zinc-600 backdrop-blur-sm';
+const inputClass = 'w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-all duration-200 bg-white/5 border border-white/10 hover:border-white/[0.15] focus:border-[#79f2ec]/40 focus:bg-white/[0.07] text-zinc-100 placeholder-zinc-600 backdrop-blur-sm';
 
 export default function AuthForm({
   isLogin, username, referralCode, email, password, error,
@@ -28,7 +28,7 @@ export default function AuthForm({
       <div className="max-w-md mx-auto">
         <div
           className="rounded-2xl p-8 bg-white/5 backdrop-blur-md border border-white/10"
-          style={{ boxShadow: '0 0 80px -20px rgba(163,230,53,0.08)' }}
+          style={{ boxShadow: '0 0 80px -20px rgba(121,242,236,0.08)' }}
         >
           {/* Header */}
           <div className="mb-6">
@@ -101,7 +101,7 @@ export default function AuthForm({
 
           <p className="text-center text-sm text-zinc-500">
             {isLogin ? '¿No tienes cuenta? ' : '¿Ya tienes cuenta? '}
-            <button onClick={onToggleMode} className="font-semibold text-lime-400 transition-colors hover:text-lime-300">
+            <button onClick={onToggleMode} className="font-semibold text-[#79f2ec] transition-colors hover:text-[#a0f7f3]">
               {isLogin ? 'Regístrate' : 'Inicia sesión'}
             </button>
           </p>

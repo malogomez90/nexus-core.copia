@@ -112,7 +112,7 @@ export default function BentoFeatures() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {needs.map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400 flex-shrink-0" style={{ boxShadow: '0 0 6px rgba(163,230,53,0.5)' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#79f2ec] flex-shrink-0" style={{ boxShadow: '0 0 6px rgba(121,242,236,0.5)' }} />
                   <span className="text-sm text-zinc-300">{item}</span>
                 </div>
               ))}
@@ -140,11 +140,11 @@ export default function BentoFeatures() {
               viewport={{ once: true }}
               className={cardBase}
             >
-              <p className="text-xs font-mono font-bold uppercase tracking-widest mb-6 text-lime-400">Lo que hacemos</p>
+              <p className="text-xs font-mono font-bold uppercase tracking-widest mb-6 text-[#79f2ec]">Lo que hacemos</p>
               <div className="space-y-4">
                 {weDo.map((item) => (
                   <div key={item} className="flex items-start gap-3">
-                    <span className="mt-0.5 text-lime-400 flex-shrink-0">✓</span>
+                    <span className="mt-0.5 text-[#79f2ec] flex-shrink-0">✓</span>
                     <span className="text-sm text-zinc-300">{item}</span>
                   </div>
                 ))}
@@ -194,8 +194,8 @@ export default function BentoFeatures() {
                 <p className="text-xs font-mono mb-1.5 text-blue-400 tracking-widest uppercase">Usuario</p>
                 <p className="text-sm text-zinc-300">&ldquo;Tengo 1500ng/dL testo total pero me siento apagado&rdquo;</p>
               </div>
-              <div className="p-4 rounded-xl bg-lime-400/5 border border-lime-400/10">
-                <p className="text-xs font-mono mb-1.5 text-lime-400 tracking-widest uppercase">Off-Label Data</p>
+              <div className="p-4 rounded-xl bg-[#79f2ec]/5 border border-[#79f2ec]/10">
+                <p className="text-xs font-mono mb-1.5 text-[#79f2ec] tracking-widest uppercase">Off-Label Data</p>
                 <p className="text-sm text-zinc-300 leading-relaxed">&ldquo;Probable SHBG elevada. Ratio Testo/SHBG de 1:50 sugiere que ~80% está ligada. Testo libre estimada: ~15ng/dL. Recomiendo: solicitar SHBG, testo libre por diálisis de equilibrio, y E2 sensible (LC-MS/MS). El panel estándar no detecta esto.&rdquo;</p>
               </div>
             </div>
