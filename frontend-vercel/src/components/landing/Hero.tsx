@@ -5,10 +5,9 @@ import { motion } from 'framer-motion';
 
 interface HeroProps {
   onSearch: (query: string) => void;
-  stats?: { value: string; label: string }[];
 }
 
-export default function Hero({ onSearch, stats }: HeroProps) {
+export default function Hero({ onSearch }: HeroProps) {
   const [query, setQuery] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -17,7 +16,7 @@ export default function Hero({ onSearch, stats }: HeroProps) {
   };
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden" style={{ minHeight: '100vh' }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-gradient-to-b from-[#79f2ec]/8 to-transparent blur-[160px]" />
         <div className="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-[#1453c9]/4 rounded-full blur-[200px]" />
@@ -25,7 +24,7 @@ export default function Hero({ onSearch, stats }: HeroProps) {
       </div>
       <div className="absolute inset-0 bg-dot-pattern opacity-60 pointer-events-none" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-5xl mx-auto text-center px-6 pt-32 pb-20 flex flex-col items-center justify-center">
+      <div className="relative z-10 max-w-5xl mx-auto text-center px-6 pt-24 pb-16 flex flex-col items-center justify-center" style={{ minHeight: '100vh' }}>
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -99,22 +98,16 @@ export default function Hero({ onSearch, stats }: HeroProps) {
           </p>
         </motion.form>
 
-        {/* Stats inline */}
-        {stats && stats.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.42 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 mt-8 w-full max-w-2xl"
-          >
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#79f2ec]">{s.value}</p>
-                <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mt-0.5">{s.label}</p>
-              </div>
-            ))}
-          </motion.div>
-        )}
+        {/* Secondary CTA */}
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          onClick={() => document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' })}
+          className="text-sm font-medium text-zinc-500 hover:text-zinc-300 transition-colors border-b border-zinc-700 hover:border-zinc-400 pb-0.5"
+        >
+          Ver planes
+        </motion.button>
       </div>
     </section>
   );

@@ -275,8 +275,7 @@ export default function Home() {
                 </button>
 
                 {/* User */}
-                <div className="mb-3">
-                  <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-600 px-2 mb-2">Cuenta</p>
+                <div className="mb-4">
                   <div className="flex items-center gap-3 px-2 py-2">
                     <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white/[0.03] bg-gradient-to-br from-[#79f2ec]/80 to-[#1453c9]/80">
                       <span className="text-[13px] font-bold text-black">{userData.username.charAt(0).toUpperCase()}</span>
@@ -288,11 +287,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="border-t border-white/[0.06] my-3" />
-
                 {/* Stats */}
-                <div className="space-y-1 px-2 mb-3">
-                  <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-600 mb-2">Uso</p>
+                <div className="space-y-1 px-2 mb-4">
                   <div className="flex items-center justify-between py-1.5">
                     <span className="text-[12px] text-zinc-600">Créditos restantes</span>
                     <span className={`text-[13px] font-bold tabular-nums font-mono ${userData.credits_remaining > 10 ? 'text-[#79f2ec]' : userData.credits_remaining > 0 ? 'text-amber-400' : 'text-red-400'}`}>
@@ -313,8 +309,7 @@ export default function Home() {
 
                 <div className="flex-1" />
 
-                <div className="border-t border-white/[0.06] pt-3 space-y-0.5">
-                  <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-600 px-3 mb-2">Ajustes</p>
+                <div className="border-t border-white/[0.06] pt-3 space-y-1">
                   {userData.subscription_tier === 'pro' ? (
                     <button
                       onClick={async () => {
@@ -403,89 +398,50 @@ export default function Home() {
 
             {/* Messages */}
             <div className="flex-1 overflow-y-auto">
-              {messages.length <= 1 && messages[0]?.id === 'welcome' ? (
-                /* Welcome Screen */
-                <div className="h-full flex flex-col items-center justify-center px-6">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#79f2ec] to-[#1453c9] mb-6" style={{ boxShadow: '0 8px 32px rgba(121,242,236,0.2)' }}>
-                    <svg className="w-7 h-7 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
-                    </svg>
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-100 mb-2">¿Qué quieres saber?</h2>
-                  <p className="text-sm text-zinc-500 mb-10 max-w-md text-center">Farmacología deportiva, protocolos, interacciones, analíticas y más.</p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
-                    {[
-                      { icon: '💊', text: '¿Qué interacciones tiene la nandrolona con exemestano?' },
-                      { icon: '🔬', text: 'Interpreta estos valores: Testo 1500ng/dL, SHBG 80nmol/L' },
-                      { icon: '📋', text: 'Protocolo PCT después de 12 semanas de ciclo' },
-                      { icon: '📊', text: 'Efectos de HGH en composición corporal' },
-                    ].map((prompt) => (
-                      <button
-                        key={prompt.text}
-                        onClick={() => {
-                          setInput(prompt.text);
-                          setTimeout(() => {
-                            const form = document.querySelector('form');
-                            form?.requestSubmit();
-                          }, 50);
-                        }}
-                        className="text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:border-[#79f2ec]/20 hover:bg-white/[0.07] transition-all duration-200 group"
-                      >
-                        <span className="text-lg mb-2 block">{prompt.icon}</span>
-                        <span className="text-[13px] text-zinc-400 group-hover:text-zinc-300 leading-relaxed">{prompt.text}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div ref={messagesEndRef} />
-                </div>
-              ) : (
-                /* Chat Messages */
-                <div className="max-w-[800px] mx-auto px-6 py-8">
-                  {messages.filter(m => m.id !== 'welcome').map((message) => (
-                    <div key={message.id} className="mb-8">
-                      <div className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                        <div className="flex-shrink-0 pt-0.5">
-                          {message.role === 'assistant' ? (
-                            <div className="w-8 h-8 rounded-[10px] flex items-center justify-center bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.15)' }}>
-                              <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
-                              </svg>
-                            </div>
-                          ) : (
-                            <div className="w-8 h-8 rounded-[10px] bg-white/[0.03] border border-white/[0.03] flex items-center justify-center">
-                              <span className="text-[12px] font-semibold text-zinc-300">{userData.username.charAt(0).toUpperCase()}</span>
-                            </div>
-                          )}
-                        </div>
-                        <div className={`min-w-0 ${message.role === 'user' ? 'max-w-[75%]' : 'max-w-[90%] flex-1'}`}>
-                          <div className={`flex items-center gap-2 mb-1.5 ${message.role === 'user' ? 'justify-end' : ''}`}>
-                            <span className="text-[12px] font-medium text-zinc-500">{message.role === 'assistant' ? 'Off-Label Data' : userData.username}</span>
+              <div className="max-w-[800px] mx-auto px-6 py-8">
+                {messages.map((message) => (
+                  <div key={message.id} className="mb-8">
+                    <div className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                      <div className="flex-shrink-0 pt-0.5">
+                        {message.role === 'assistant' ? (
+                          <div className="w-8 h-8 rounded-[10px] flex items-center justify-center bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.15)' }}>
+                            <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591L19 14.5" />
+                            </svg>
                           </div>
-                          {message.role === 'user' ? (
-                            <div className="bg-[#79f2ec]/[0.07] border border-[#79f2ec]/[0.18] rounded-2xl rounded-tr-md px-4 py-3">
-                              <div className="whitespace-pre-wrap text-[14px] text-zinc-100 leading-relaxed">{message.content}</div>
-                            </div>
-                          ) : (
-                            <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
-                              {!message.content && loading ? (
-                                <div className="flex items-center gap-1.5">
-                                  <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" />
-                                  <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
-                                  <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
-                                </div>
-                              ) : (
-                                <MessageContent content={message.content} sources={message.sources} technicalData={message.technical_data} />
-                              )}
-                            </div>
-                          )}
+                        ) : (
+                          <div className="w-8 h-8 rounded-[10px] bg-white/[0.03] border border-white/[0.03] flex items-center justify-center">
+                            <span className="text-[12px] font-semibold text-zinc-300">{userData.username.charAt(0).toUpperCase()}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className={`min-w-0 ${message.role === 'user' ? 'max-w-[75%]' : 'max-w-[90%] flex-1'}`}>
+                        <div className={`flex items-center gap-2 mb-1.5 ${message.role === 'user' ? 'justify-end' : ''}`}>
+                          <span className="text-[12px] font-medium text-zinc-500">{message.role === 'assistant' ? 'Off-Label Data' : userData.username}</span>
                         </div>
+                        {message.role === 'user' ? (
+                          <div className="bg-[#79f2ec]/[0.07] border border-[#79f2ec]/[0.18] rounded-2xl rounded-tr-md px-4 py-3">
+                            <div className="whitespace-pre-wrap text-[14px] text-zinc-100 leading-relaxed">{message.content}</div>
+                          </div>
+                        ) : (
+                          <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-md px-5 py-4 backdrop-blur-sm">
+                            {!message.content && loading ? (
+                              <div className="flex items-center gap-1.5">
+                                <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" />
+                                <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" style={{ animationDelay: '0.15s' }} />
+                                <div className="w-2 h-2 rounded-full bg-[#79f2ec]/70 animate-bounce" style={{ animationDelay: '0.3s' }} />
+                              </div>
+                            ) : (
+                              <MessageContent content={message.content} sources={message.sources} technicalData={message.technical_data} />
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
-                  ))}
-                  <div ref={messagesEndRef} />
-                </div>
-              )}
+                  </div>
+                ))}
+                <div ref={messagesEndRef} />
+              </div>
             </div>
 
             {/* Input */}
@@ -550,7 +506,7 @@ export default function Home() {
   return (
     <div className="bg-[#0c1315] text-zinc-200 min-h-screen">
       {/* Sticky Header */}
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0c1315]/90 backdrop-blur-xl border-b border-white/[0.06]' : 'bg-transparent'}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-zinc-950/80 backdrop-blur-xl border-b border-white/[0.06] translate-y-0' : '-translate-y-full'}`}>
         <div className="max-w-5xl mx-auto flex items-center justify-between px-6 h-14">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#79f2ec] to-[#1453c9]" style={{ boxShadow: '0 4px 12px rgba(121,242,236,0.2)' }}>
@@ -560,19 +516,28 @@ export default function Home() {
             </div>
             <span className="text-sm font-semibold text-white tracking-tight">Off-Label <span className="text-[#79f2ec]">Data</span></span>
           </div>
-          <div className="flex items-center gap-6">
-            <button onClick={() => document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' })} className="hidden md:block text-sm text-zinc-400 hover:text-white transition-colors">Pricing</button>
-            <button
-              onClick={() => { setIsLogin(false); document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="px-5 py-2 text-sm font-semibold rounded-full bg-white text-black transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.35)]"
-            >
-              Empezar gratis
-            </button>
-          </div>
+          <button
+            onClick={() => { setIsLogin(false); document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' }); }}
+            className="px-5 py-2 text-sm font-semibold rounded-full bg-white text-black transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.35)]"
+          >
+            Empezar ahora
+          </button>
         </div>
       </header>
 
-      <Hero onSearch={handleHeroSearch} stats={stats} />
+      <Hero onSearch={handleHeroSearch} />
+
+      {/* Stats Bar */}
+      <section className="py-12 px-6 border-y border-white/[0.06]">
+        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#79f2ec]">{s.value}</p>
+              <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <BentoFeatures />
       <Pricing onRegister={() => { setIsLogin(false); document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' }); }} />

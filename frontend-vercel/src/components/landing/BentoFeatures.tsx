@@ -2,113 +2,172 @@
 
 import { motion } from 'framer-motion';
 
-const features = [
-  {
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-      </svg>
-    ),
-    title: '200+ Compuestos',
-    description: 'Base de datos completa con literatura gris, estudios clínicos y datos off-label que no encontrarás en fuentes convencionales.',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
-      </svg>
-    ),
-    title: 'IA sin censura',
-    description: 'Motor experto que responde sin filtros. Lo que ChatGPT bloquea y los médicos desconocen, aquí lo tienes.',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-      </svg>
-    ),
-    title: 'Estudios 2023-2026',
-    description: 'Datos actualizados de estudios recientes, no información reciclada de foros de 2015.',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-      </svg>
-    ),
-    title: 'Análisis de labs',
-    description: 'Interpretación de analíticas deportivas: SHBG, E2 sensible, testo libre, metabolitos y más.',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
-      </svg>
-    ),
-    title: 'Interacciones',
-    description: 'Análisis de interacciones farmacocinéticas reales entre compuestos. Datos que importan.',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M11.42 15.17l-5.1-3.13M11.42 15.17l2.1-1.29m-2.1 1.29V18.9m5.56-5.01l-2.1 1.29m0 0V18.9m0-3.72l2.1-1.29m0 0l5.1-3.13m-5.1 3.13V5.22m0 0L16.98 2.1 11.42 5.22m5.56 0l-5.56 3.44m0 0L5.86 5.22m5.56 3.44V2.1L5.86 5.22m0 0v6.84" />
-      </svg>
-    ),
-    title: 'Protocolos actualizados',
-    description: 'Protocolos PCT, mitigación y estrategias basadas en evidencia actual, no en broscience.',
-  },
-];
-
 export default function BentoFeatures() {
+  const problems = [
+    {
+      label: 'ChatGPT',
+      text: '"No puedo dar información sobre ciclos de esteroides"',
+      color: '#f87171',
+      icon: (
+        <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="9" cy="16" r="1.5" fill="currentColor" /><circle cx="15" cy="16" r="1.5" fill="currentColor" />
+          <path d="M8 11V7a4 4 0 018 0v4" /><line x1="4" y1="4" x2="20" y2="20" strokeWidth="2" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Médicos',
+      text: '"300ng/dL es normal, no te preocupes"',
+      color: '#fb923c',
+      icon: (
+        <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4.8 2.3A2 2 0 006 7h0a2 2 0 002-2 2 2 0 00-3.2-2.7" /><path d="M4.2 5.2A2 2 0 002 7.5V8a2 2 0 002 2h0" />
+          <path d="M8 8a6 6 0 006 6v4a2 2 0 004 0v-4" /><path d="M18 8a6 6 0 00-6-6" /><circle cx="18" cy="8" r="3" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Foros',
+      text: '"Copy-paste de 2015"',
+      color: '#fbbf24',
+      icon: (
+        <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+          <circle cx="12" cy="10" r="3" /><path d="M12 7V5" /><path d="M12 15v-2" />
+        </svg>
+      ),
+    },
+  ];
+
+  const needs = [
+    'Estudios de 2023-2026',
+    'Interacciones reales entre compuestos',
+    'Protocolos optimizados (no básicos)',
+    'Análisis de metabolitos y half-lives',
+  ];
+
+  const weDo = [
+    'Base de datos con literatura gris',
+    'Análisis de interacciones farmacocinéticas',
+    'Protocolos actualizados 2025-2026',
+    'Interpretación de labs deportivos (SHBG, E2 sensible)',
+    'Datos de metabolitos y estrategias de mitigación',
+  ];
+
+  const weDont = [
+    'Rutinas de gym',
+    'Conteo de macros',
+    '"Come más pollo"',
+  ];
+
+  const cardBase = 'p-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] hover:bg-white/[0.07] transition-all duration-300';
+
   return (
     <>
-      {/* Features Grid */}
+      {/* El Problema */}
       <section className="py-24 px-6">
-        <div className="max-w-5xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-xs font-mono font-bold uppercase tracking-widest text-[#79f2ec] mb-4 text-center"
-          >
-            Features
-          </motion.p>
+        <div className="max-w-4xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.06 }}
             className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-center text-zinc-100"
           >
-            Todo lo que necesitas
+            El problema real
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-center text-zinc-500 mb-16 text-lg max-w-2xl mx-auto"
+            transition={{ delay: 0.08 }}
+            className="text-center text-zinc-500 mb-14 text-lg"
           >
-            Lo que ChatGPT bloquea, los médicos desconocen y los foros reciclan de 2015.
+            Cada vez que preguntas, te bloquean.
           </motion.p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {features.map((feature, i) => (
+          <div className="space-y-4 mb-10">
+            {problems.map((item, i) => (
               <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                key={item.label}
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="group p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#79f2ec]/20 hover:bg-white/[0.07] transition-all duration-300"
+                transition={{ delay: i * 0.08 }}
+                className="p-5 rounded-2xl flex items-start gap-4 bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/[0.15] transition-all duration-300"
               >
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#79f2ec]/10 border border-[#79f2ec]/15 text-[#79f2ec] mb-4 group-hover:bg-[#79f2ec]/15 transition-colors duration-300">
-                  {feature.icon}
-                </div>
-                <h3 className="text-base font-bold text-zinc-100 mb-2">{feature.title}</h3>
-                <p className="text-sm text-zinc-500 leading-relaxed">{feature.description}</p>
+                <span
+                  className="flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg flex-shrink-0 tracking-widest uppercase"
+                  style={{ backgroundColor: `${item.color}12`, color: item.color, border: `1px solid ${item.color}28` }}
+                >
+                  {item.icon}
+                  {item.label}
+                </span>
+                <p className="font-mono text-sm text-zinc-400 leading-relaxed">{item.text}</p>
               </motion.div>
             ))}
+          </div>
+
+          <div className={cardBase}>
+            <p className="text-sm font-mono font-bold uppercase tracking-widest mb-5 text-zinc-400">Tú necesitas:</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {needs.map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#79f2ec] flex-shrink-0" style={{ boxShadow: '0 0 6px rgba(121,242,236,0.5)' }} />
+                  <span className="text-sm text-zinc-300">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* La Solución */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-14 text-center text-zinc-100"
+          >
+            Lo que hacemos diferente
+          </motion.h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className={cardBase}
+            >
+              <p className="text-xs font-mono font-bold uppercase tracking-widest mb-6 text-[#79f2ec]">Lo que hacemos</p>
+              <div className="space-y-4">
+                {weDo.map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <span className="mt-0.5 text-[#79f2ec] flex-shrink-0">✓</span>
+                    <span className="text-sm text-zinc-300">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.08 }}
+              className={cardBase}
+            >
+              <p className="text-xs font-mono font-bold uppercase tracking-widest mb-6 text-red-400">Lo que NO hacemos</p>
+              <div className="space-y-4">
+                {weDont.map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <span className="mt-0.5 text-red-400 flex-shrink-0">✗</span>
+                    <span className="text-sm text-zinc-500">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
