@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0c1315;
-  --foreground: #e0e4e8;
-  --background-secondary: #101a1e;
-  --border: rgba(255, 255, 255, 0.06);
-  --border-subtle: rgba(255, 255, 255, 0.04);
-  --accent: #79f2ec;
-  --accent-hover: #5ce0d8;
-  --accent-glow: rgba(121, 242, 236, 0.2);
-  --accent-secondary: #1453c9;
-  --accent-secondary-glow: rgba(20, 83, 201, 0.2);
-  --muted: #4a5568;
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-bg-hover: rgba(255, 255, 255, 0.07);
+  --background: #09090b;
+  --foreground: #e4e4e7;
+  --background-secondary: #0f0f12;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --accent: #a3e635;
+  --accent-hover: #84cc16;
+  --accent-glow: rgba(163, 230, 53, 0.2);
+  --muted: #52525b;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
@@ -51,7 +49,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(121, 242, 236, 0.25);
+  background: rgba(163, 230, 53, 0.25);
   color: #fff;
 }
 
@@ -75,8 +73,8 @@ body {
 
 /* Pulse glow animation for accent elements */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(121, 242, 236, 0.1); }
-  50% { box-shadow: 0 0 40px rgba(121, 242, 236, 0.25); }
+  0%, 100% { box-shadow: 0 0 20px rgba(163, 230, 53, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(163, 230, 53, 0.25); }
 }
 
 @keyframes float {
@@ -97,36 +95,5 @@ body {
 
 /* Accent glow text */
 .text-accent-glow {
-  text-shadow: 0 0 20px rgba(121, 242, 236, 0.4);
-}
-
-/* Gradient text utility (cyan → blue) */
-.gradient-text {
-  background: linear-gradient(135deg, #79f2ec 0%, #1453c9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Gradient border utility for cards */
-.gradient-border {
-  position: relative;
-}
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(121,242,236,0.15), rgba(20,83,201,0.15));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Gradient header for chat */
-.bg-gradient-header {
-  background: linear-gradient(180deg, rgba(12,19,21,0.95) 0%, rgba(12,19,21,0.7) 60%, transparent 100%);
+  text-shadow: 0 0 20px rgba(163, 230, 53, 0.4);
 }
